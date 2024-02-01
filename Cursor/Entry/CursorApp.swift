@@ -15,9 +15,14 @@ struct CursorApp: App {
     
     var body: some Scene {
         
-        WindowGroup {
+//        WindowGroup {
+//            ContentView()
+//        }
+        
+        Settings {
             ContentView()
         }
+        
     }
     
 }
