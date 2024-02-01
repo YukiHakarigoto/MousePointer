@@ -14,6 +14,9 @@
 		665F8FE52B6BA30E00CF1396 /* YukiPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 665F8FE42B6BA30E00CF1396 /* YukiPackage */; };
 		665F8FE82B6BA3CF00CF1396 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 665F8FE72B6BA3CF00CF1396 /* KeyboardShortcuts */; };
 		665F8FEB2B6BA51A00CF1396 /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 665F8FEA2B6BA51A00CF1396 /* LaunchAtLogin */; };
+		665F8FED2B6BAFEB00CF1396 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FEC2B6BAFEB00CF1396 /* AppDelegate.swift */; };
+		665F8FF02B6BB04100CF1396 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FEF2B6BB04100CF1396 /* Storage.swift */; };
+		665F8FF22B6BB70B00CF1396 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FF12B6BB70B00CF1396 /* Constants.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +26,9 @@
 		665275D52B4309C20003F55A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		665275D82B4309C20003F55A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		665275DA2B4309C20003F55A /* Cursor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Cursor.entitlements; sourceTree = "<group>"; };
+		665F8FEC2B6BAFEB00CF1396 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		665F8FEF2B6BB04100CF1396 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		665F8FF12B6BB70B00CF1396 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				665F8FE22B6BA0DC00CF1396 /* Entry */,
+				665F8FEE2B6BB02B00CF1396 /* Data */,
 				665275D32B4309C00003F55A /* ContentView.swift */,
 				665275D52B4309C20003F55A /* Assets.xcassets */,
 				665275DA2B4309C20003F55A /* Cursor.entitlements */,
@@ -78,9 +85,19 @@
 		665F8FE22B6BA0DC00CF1396 /* Entry */ = {
 			isa = PBXGroup;
 			children = (
+				665F8FEC2B6BAFEB00CF1396 /* AppDelegate.swift */,
 				665275D12B4309C00003F55A /* CursorApp.swift */,
 			);
 			path = Entry;
+			sourceTree = "<group>";
+		};
+		665F8FEE2B6BB02B00CF1396 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				665F8FEF2B6BB04100CF1396 /* Storage.swift */,
+				665F8FF12B6BB70B00CF1396 /* Constants.swift */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -163,6 +180,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				665F8FF22B6BB70B00CF1396 /* Constants.swift in Sources */,
+				665F8FED2B6BAFEB00CF1396 /* AppDelegate.swift in Sources */,
+				665F8FF02B6BB04100CF1396 /* Storage.swift in Sources */,
 				665275D42B4309C00003F55A /* ContentView.swift in Sources */,
 				665275D22B4309C00003F55A /* CursorApp.swift in Sources */,
 			);
