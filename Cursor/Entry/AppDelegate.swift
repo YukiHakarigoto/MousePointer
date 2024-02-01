@@ -15,13 +15,20 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     let storage = Storage.shared
     
     func hideAllMouse() {
-        //      let displays = CGDisplayCopyAllDisplayModes(nil, nil)
-        //
-        //      for display in displays! {
-        //        let displayID = CGDisplayIdentifier(display)
-        //
-        //        CGDisplayHideCursor(displayID)
-        //      }
+        let screens:[NSScreen] = NSScreen.screens
+        for screen in screens {
+            print("screen: \(screen.deviceDescription)")
+            print("screen: \(screen.localizedName)")
+            print("screen: \(screen.description)")
+            print("screen: \(screen)")
+            print("CGMainDisplayID(): \(CGMainDisplayID())")
+            
+            if let screenNumber = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber {
+                    let screenNumberValue = screenNumber.uint32Value
+                    print("Screen Number: \(screenNumberValue)")
+                }
+            
+        }
         
         CGDisplayHideCursor(CGMainDisplayID())
         
