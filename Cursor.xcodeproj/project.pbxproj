@@ -11,6 +11,9 @@
 		665275D42B4309C00003F55A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665275D32B4309C00003F55A /* ContentView.swift */; };
 		665275D62B4309C20003F55A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 665275D52B4309C20003F55A /* Assets.xcassets */; };
 		665275D92B4309C20003F55A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 665275D82B4309C20003F55A /* Preview Assets.xcassets */; };
+		665F8FE52B6BA30E00CF1396 /* YukiPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 665F8FE42B6BA30E00CF1396 /* YukiPackage */; };
+		665F8FE82B6BA3CF00CF1396 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 665F8FE72B6BA3CF00CF1396 /* KeyboardShortcuts */; };
+		665F8FEB2B6BA51A00CF1396 /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 665F8FEA2B6BA51A00CF1396 /* LaunchAtLogin */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +30,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				665F8FEB2B6BA51A00CF1396 /* LaunchAtLogin in Frameworks */,
+				665F8FE52B6BA30E00CF1396 /* YukiPackage in Frameworks */,
+				665F8FE82B6BA3CF00CF1396 /* KeyboardShortcuts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,7 +58,7 @@
 		665275D02B4309C00003F55A /* Cursor */ = {
 			isa = PBXGroup;
 			children = (
-				665275D12B4309C00003F55A /* CursorApp.swift */,
+				665F8FE22B6BA0DC00CF1396 /* Entry */,
 				665275D32B4309C00003F55A /* ContentView.swift */,
 				665275D52B4309C20003F55A /* Assets.xcassets */,
 				665275DA2B4309C20003F55A /* Cursor.entitlements */,
@@ -67,6 +73,14 @@
 				665275D82B4309C20003F55A /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		665F8FE22B6BA0DC00CF1396 /* Entry */ = {
+			isa = PBXGroup;
+			children = (
+				665275D12B4309C00003F55A /* CursorApp.swift */,
+			);
+			path = Entry;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -85,6 +99,11 @@
 			dependencies = (
 			);
 			name = Cursor;
+			packageProductDependencies = (
+				665F8FE42B6BA30E00CF1396 /* YukiPackage */,
+				665F8FE72B6BA3CF00CF1396 /* KeyboardShortcuts */,
+				665F8FEA2B6BA51A00CF1396 /* LaunchAtLogin */,
+			);
 			productName = Cursor;
 			productReference = 665275CE2B4309C00003F55A /* Cursor.app */;
 			productType = "com.apple.product-type.application";
@@ -97,7 +116,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1510;
-				LastUpgradeCheck = 1510;
+				LastUpgradeCheck = 1520;
 				TargetAttributes = {
 					665275CD2B4309C00003F55A = {
 						CreatedOnToolsVersion = 15.1;
@@ -113,6 +132,11 @@
 				Base,
 			);
 			mainGroup = 665275C52B4309C00003F55A;
+			packageReferences = (
+				665F8FE32B6BA30E00CF1396 /* XCRemoteSwiftPackageReference "YukiPackage" */,
+				665F8FE62B6BA3CF00CF1396 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				665F8FE92B6BA51A00CF1396 /* XCRemoteSwiftPackageReference "LaunchAtLogin" */,
+			);
 			productRefGroup = 665275CF2B4309C00003F55A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -181,6 +205,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -244,6 +269,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -274,6 +300,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Cursor/Preview Content\"";
 				DEVELOPMENT_TEAM = YW3SA4L82G;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -301,6 +328,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Cursor/Preview Content\"";
 				DEVELOPMENT_TEAM = YW3SA4L82G;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -341,6 +369,51 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		665F8FE32B6BA30E00CF1396 /* XCRemoteSwiftPackageReference "YukiPackage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/YukiHakarigoto/YukiPackage";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		665F8FE62B6BA3CF00CF1396 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		665F8FE92B6BA51A00CF1396 /* XCRemoteSwiftPackageReference "LaunchAtLogin" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/LaunchAtLogin";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		665F8FE42B6BA30E00CF1396 /* YukiPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 665F8FE32B6BA30E00CF1396 /* XCRemoteSwiftPackageReference "YukiPackage" */;
+			productName = YukiPackage;
+		};
+		665F8FE72B6BA3CF00CF1396 /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 665F8FE62B6BA3CF00CF1396 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+		665F8FEA2B6BA51A00CF1396 /* LaunchAtLogin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 665F8FE92B6BA51A00CF1396 /* XCRemoteSwiftPackageReference "LaunchAtLogin" */;
+			productName = LaunchAtLogin;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 665275C62B4309C00003F55A /* Project object */;
 }

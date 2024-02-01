@@ -1,0 +1,50 @@
+{
+  "pins" : [
+    {
+      "identity" : "colorful",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Lakr233/Colorful.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "da58c0721998f258d3cdd76a16beb2ab54aae7b6"
+      }
+    },
+    {
+      "identity" : "confettiswiftui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/simibac/ConfettiSwiftUI.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "469de4e43949815dc92570cc786922d8d1385b06"
+      }
+    },
+    {
+      "identity" : "keyboardshortcuts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sindresorhus/KeyboardShortcuts",
+      "state" : {
+        "branch" : "main",
+        "revision" : "ac12762853126cf2e7ad63a6a58e1c9f58c6a0ee"
+      }
+    },
+    {
+      "identity" : "launchatlogin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sindresorhus/LaunchAtLogin",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d811817ce35d74872a1170c851cab243a2b8b559"
+      }
+    },
+    {
+      "identity" : "yukipackage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/YukiHakarigoto/YukiPackage",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c914c4a18a7937d96d518890ad92bfe0792b101f"
+      }
+    }
+  ],
+  "version" : 2
+}
