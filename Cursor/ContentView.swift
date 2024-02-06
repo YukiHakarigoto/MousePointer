@@ -6,16 +6,28 @@
 //
 
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
+    
+    @State var cursorImage: NSImage?
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    
     var body: some View {
         VStack {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
             Text("Hello, world!")
+            
+            Image(nsImage: cursorImage ?? NSImage(named: "TestCursor")!)
         }
         .padding()
+        .onReceive(timer) { _ in
+            cursorImage = NSCursor.currentSystem?.image
+            print(cursorImage)
+//            print("timerFresh:\(timer)")
+        }
     }
 }
 
