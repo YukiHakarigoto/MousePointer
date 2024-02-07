@@ -37,6 +37,15 @@
       }
     },
     {
+      "identity" : "pow",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/EmergeTools/Pow",
+      "state" : {
+        "branch" : "main",
+        "revision" : "392ad0d0b7e39df40eefe84ce4b9c73c971a1975"
+      }
+    },
+    {
       "identity" : "yukipackage",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/YukiHakarigoto/YukiPackage",
