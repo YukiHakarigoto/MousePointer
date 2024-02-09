@@ -26,7 +26,7 @@ struct ContentView: View {
         .onReceive(timer) { _ in
             cursorImage = NSCursor.currentSystem?.image
             print(cursorImage)
-//            print("timerFresh:\(timer)")
+            //            print("timerFresh:\(timer)")
         }
     }
 }

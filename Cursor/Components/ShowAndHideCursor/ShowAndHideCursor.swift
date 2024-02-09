@@ -83,7 +83,7 @@ func hideCursor() {
                 
                     CGDisplayHideCursor(CGMainDisplayID())
                 
-//                NSCursor.hide()
+                NSCursor.hide()
                 
 //                NSCursor.crosshair.push()
                 
@@ -136,7 +136,7 @@ func hideCursor() {
 //                  
 //                }
                 
-                Thread.sleep(forTimeInterval: 1)
+                Thread.sleep(forTimeInterval: 0.01)
             }
         }
 }

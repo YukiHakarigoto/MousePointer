@@ -20,17 +20,17 @@ struct CursorApp: App {
     
     var body: some Scene {
         
-//        WindowGroup {
-//            ContentView()
-//        }
+        //        WindowGroup {
+        //            ContentView()
+        //        }
         
         MenuBarExtra {
             MenuBarView()
                 .environmentObject(globalStore)
         } label: {
-//            Image(systemName: "cursorarrow")
-//            Image(systemName: "cursorarrow.rays")
-//            Image(systemName: "cursorarrow.square")
+            //            Image(systemName: "cursorarrow")
+            //            Image(systemName: "cursorarrow.rays")
+            //            Image(systemName: "cursorarrow.square")
             Image(systemName: "cursorarrow.click.2")
         }
         

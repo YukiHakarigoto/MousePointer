@@ -62,5 +62,3 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     }
     
 }
-
-
