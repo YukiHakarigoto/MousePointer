@@ -18,7 +18,6 @@
 		665F8FF02B6BB04100CF1396 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FEF2B6BB04100CF1396 /* Storage.swift */; };
 		665F8FF22B6BB70B00CF1396 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FF12B6BB70B00CF1396 /* Constants.swift */; };
 		665F8FF42B6CC37A00CF1396 /* ShowAndHideCursor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FF32B6CC37A00CF1396 /* ShowAndHideCursor.swift */; };
-		665F8FF92B6CEB4E00CF1396 /* ShowAndHideCursor.m in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FF82B6CEB4E00CF1396 /* ShowAndHideCursor.m */; };
 		66E416A82B733A060069F8BD /* Pow in Frameworks */ = {isa = PBXBuildFile; productRef = 66E416A72B733A060069F8BD /* Pow */; };
 		66E416AC2B734D5A0069F8BD /* GlobalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E416AB2B734D5A0069F8BD /* GlobalStore.swift */; };
 		66E416AE2B734E2F0069F8BD /* SettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E416AD2B734E2F0069F8BD /* SettingsPanel.swift */; };
@@ -38,9 +37,7 @@
 		665F8FEF2B6BB04100CF1396 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
 		665F8FF12B6BB70B00CF1396 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		665F8FF32B6CC37A00CF1396 /* ShowAndHideCursor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowAndHideCursor.swift; sourceTree = "<group>"; };
-		665F8FF62B6CEB4E00CF1396 /* Cursor-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Cursor-Bridging-Header.h"; sourceTree = "<group>"; };
-		665F8FF72B6CEB4E00CF1396 /* ShowAndHideCursor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShowAndHideCursor.h; sourceTree = "<group>"; };
-		665F8FF82B6CEB4E00CF1396 /* ShowAndHideCursor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ShowAndHideCursor.m; sourceTree = "<group>"; };
+		665F8FF62B6CEB4E00CF1396 /* Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Bridging-Header.h"; sourceTree = "<group>"; };
 		665F8FFA2B6CF7B500CF1396 /* CGSConnection.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CGSConnection.h; sourceTree = "<group>"; };
 		66E416AB2B734D5A0069F8BD /* GlobalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalStore.swift; sourceTree = "<group>"; };
 		66E416AD2B734E2F0069F8BD /* SettingsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPanel.swift; sourceTree = "<group>"; };
@@ -86,9 +83,9 @@
 				665275DA2B4309C20003F55A /* Cursor.entitlements */,
 				665275D52B4309C20003F55A /* Assets.xcassets */,
 				665275D32B4309C00003F55A /* ContentView.swift */,
+				665275D72B4309C20003F55A /* Preview Content */,
 				665F8FE22B6BA0DC00CF1396 /* Entry */,
 				665F8FEE2B6BB02B00CF1396 /* Data */,
-				665275D72B4309C20003F55A /* Preview Content */,
 				66E416B32B73534A0069F8BD /* MenuBar */,
 				66E416A92B73423C0069F8BD /* Views */,
 				66E416B62B7627940069F8BD /* Components */,
@@ -126,11 +123,9 @@
 		665F8FFC2B6DF70A00CF1396 /* ShowAndHideCursor */ = {
 			isa = PBXGroup;
 			children = (
-				665F8FF32B6CC37A00CF1396 /* ShowAndHideCursor.swift */,
-				665F8FF72B6CEB4E00CF1396 /* ShowAndHideCursor.h */,
-				665F8FF82B6CEB4E00CF1396 /* ShowAndHideCursor.m */,
+				665F8FF62B6CEB4E00CF1396 /* Bridging-Header.h */,
 				665F8FFA2B6CF7B500CF1396 /* CGSConnection.h */,
-				665F8FF62B6CEB4E00CF1396 /* Cursor-Bridging-Header.h */,
+				665F8FF32B6CC37A00CF1396 /* ShowAndHideCursor.swift */,
 			);
 			path = ShowAndHideCursor;
 			sourceTree = "<group>";
@@ -253,7 +248,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				66E416B02B734F810069F8BD /* SettingsSidebarView.swift in Sources */,
-				665F8FF92B6CEB4E00CF1396 /* ShowAndHideCursor.m in Sources */,
 				665F8FF22B6BB70B00CF1396 /* Constants.swift in Sources */,
 				66E416AE2B734E2F0069F8BD /* SettingsPanel.swift in Sources */,
 				66E416AC2B734D5A0069F8BD /* GlobalStore.swift in Sources */,
@@ -415,7 +409,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.yukihakarigoto.Cursor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Components/ShowAndHideCursor/Cursor-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Components/ShowAndHideCursor/Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -446,7 +440,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.yukihakarigoto.Cursor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Components/ShowAndHideCursor/Cursor-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Components/ShowAndHideCursor/Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;

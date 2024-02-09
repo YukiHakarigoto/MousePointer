@@ -5,7 +5,6 @@
 #ifndef Bridging_Header_h
 #define Bridging_Header_h
 
-#import "ShowAndHideCursor.h"
 #import "CGSConnection.h"
 
 #endif /* Bridging_Header_h */

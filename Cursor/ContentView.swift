@@ -10,6 +10,8 @@ import AppKit
 
 struct ContentView: View {
     
+    // 展示当前光标外观
+    
     @State var cursorImage: NSImage?
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
@@ -25,7 +27,7 @@ struct ContentView: View {
         .padding()
         .onReceive(timer) { _ in
             cursorImage = NSCursor.currentSystem?.image
-            print(cursorImage)
+            print(cursorImage ?? "")
             //            print("timerFresh:\(timer)")
         }
     }
