@@ -14,14 +14,36 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     
     let storage = Storage.shared
     
+    func createFakeCursor() -> Void {
+        let screens:[NSScreen] = NSScreen.screens
+        
+        for screen in screens {
+            let window: NSWindow = NoneInteractNSWindow(contentRect: screen.frame, styleMask: [.borderless, .fullSizeContentView, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false, screen: screen)
+            
+            // 嵌入 SwiftUI View
+            let contentView = NSHostingView(rootView: FakeCursorView(screen: screen))
+            window.contentView = contentView
+            // 窗口焦点
+            window.orderFront(self) // 显示，避免被隐藏
+            
+//            window.setFrameOrigin(screen.frame.origin)
+//            print(screen.frame.origin)
+            window.setFrameOrigin(NSEvent.mouseLocation)
+        }
+    }
+    
     func applicationDidChangeScreenParameters(_ notification: Notification) {
         hideCursor()
+        
+        createFakeCursor()
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         AppDelegate.shared = self
-        NSApp.setActivationPolicy(.prohibited)
+//        NSApp.setActivationPolicy(.prohibited)
         hideCursor()
+        
+        createFakeCursor()
     }
     
 }
