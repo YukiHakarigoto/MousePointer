@@ -14,7 +14,6 @@ class FakeCursorNSWindowController: NSWindowController {
     override init(window: NSWindow?) {
         super.init(window: window)
         contentViewController = FireworkViewController()
-        
     }
     
     @available(*, unavailable)

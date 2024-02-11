@@ -16,30 +16,23 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     let globalStore = GlobalStore.shared
     
     func createFakeCursor() -> Void {
-        let screens: [NSScreen] = NSScreen.screens
         
-        for screen in screens {
-            
-            let fakeCursorNSWindowController = FakeCursorNSWindowController(screen: screen)
-            
-            // 窗口焦点
-            fakeCursorNSWindowController.window?.orderFront(self) // 显示，避免被隐藏
-            // 位置
-            fakeCursorNSWindowController.window?.setFrameOrigin(NSEvent.mouseLocation)
-            
-            globalStore.fakeCursorWindow = fakeCursorNSWindowController.window
-            
-//            let window: NSWindow = NoneInteractNSWindow(contentRect: screen.frame, styleMask: [.borderless, .fullSizeContentView, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false, screen: screen)
-//            // 嵌入 SwiftUI View
-//            let contentView = NSHostingView(rootView: FakeCursorView())
-//            window.contentView = contentView
-//            // 窗口焦点
-//            window.orderFront(self) // 显示，避免被隐藏
-//            // 位置
-//            window.setFrameOrigin(NSEvent.mouseLocation)
-//            
-//            globalStore.fakeCursorWindow = window
+        guard let screen = NSScreen.main else {
+            fatalError("unable to locate main screen")
         }
+        
+        globalStore.fakeCursorWindow?.close()
+        globalStore.fakeCursorWindow = nil
+        
+        let fakeCursorNSWindowController = FakeCursorNSWindowController(screen: screen)
+        
+        // 窗口焦点
+        fakeCursorNSWindowController.window?.orderFront(self) // 显示，避免被隐藏
+        // 位置
+        fakeCursorNSWindowController.window?.setFrameOrigin(NSEvent.mouseLocation)
+        
+        globalStore.fakeCursorWindow = fakeCursorNSWindowController.window
+        
     }
     
     func applicationDidChangeScreenParameters(_ notification: Notification) {
@@ -51,6 +44,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         AppDelegate.shared = self
+        
 //        NSApp.setActivationPolicy(.prohibited)
         
 //        hideCursor()
