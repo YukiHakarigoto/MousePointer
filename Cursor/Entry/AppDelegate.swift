@@ -13,9 +13,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     static private(set) var shared: AppDelegate! = nil
     
     let storage = Storage.shared
+    let globalStore = GlobalStore.shared
     
     func createFakeCursor() -> Void {
-        let screens:[NSScreen] = NSScreen.screens
+        let screens: [NSScreen] = NSScreen.screens
         
         for screen in screens {
             let window: NSWindow = NoneInteractNSWindow(contentRect: screen.frame, styleMask: [.borderless, .fullSizeContentView, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false, screen: screen)
@@ -29,11 +30,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 //            window.setFrameOrigin(screen.frame.origin)
 //            print(screen.frame.origin)
             window.setFrameOrigin(NSEvent.mouseLocation)
+            
+            globalStore.fakeCursorWindow = window
         }
     }
     
     func applicationDidChangeScreenParameters(_ notification: Notification) {
-        hideCursor()
+        
+//        hideCursor()
         
         createFakeCursor()
     }
@@ -41,7 +45,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         AppDelegate.shared = self
 //        NSApp.setActivationPolicy(.prohibited)
-        hideCursor()
+        
+//        hideCursor()
         
         createFakeCursor()
     }
