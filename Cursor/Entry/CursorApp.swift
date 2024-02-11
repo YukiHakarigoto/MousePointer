@@ -28,10 +28,7 @@ struct CursorApp: App {
             MenuBarView()
                 .environmentObject(globalStore)
         } label: {
-            //            Image(systemName: "cursorarrow")
-            //            Image(systemName: "cursorarrow.rays")
-            //            Image(systemName: "cursorarrow.square")
-            Image(systemName: "cursorarrow.click.2")
+            Image(systemName: "cursorarrow.square.fill")
         }
         
         Settings {

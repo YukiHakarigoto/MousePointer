@@ -14,9 +14,8 @@ struct FakeCursorView: View {
         ZStack {
             Image(nsImage: NSImage(named: "TestCursor")!)
                 .resizable()
-                .frame(width: 500,height: 500)
+                .frame(width: 100,height: 100)
         }
-        .frame(width: screen.frame.width, height: screen.frame.height)
     }
 }
 //
