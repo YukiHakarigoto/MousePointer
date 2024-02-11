@@ -25,16 +25,7 @@ struct FakeCursorView: View {
             //            globalStore.fakeCursorWindow?.setFrameOrigin(NSEvent.mouseLocation)
             globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y - 100))
             
-//            // 后台对光标隐藏操作
-//            CGSSetConnectionProperty(
-//                _CGSDefaultConnection(),
-//                _CGSDefaultConnection(),
-//                "SetsCursorInBackground" as CFString,
-//                kCFBooleanTrue
-//            );
-//            
-//            NSCursor.hide()
-            
+            hideCursor()
         }
     }
 }
