@@ -15,31 +15,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     let storage = Storage.shared
     let globalStore = GlobalStore.shared
     
-    func createFakeCursor() -> Void {
-        
-        guard let screen = NSScreen.main else {
-            fatalError("unable to locate main screen")
-        }
-        
-        globalStore.fakeCursorWindow?.close()
-        globalStore.fakeCursorWindow = nil
-        
-        let fakeCursorNSWindowController = FakeCursorNSWindowController(screen: screen)
-        
-        // 窗口焦点
-        fakeCursorNSWindowController.window?.orderFront(self) // 显示，避免被隐藏
-        // 位置
-        fakeCursorNSWindowController.window?.setFrameOrigin(NSEvent.mouseLocation)
-        
-        globalStore.fakeCursorWindow = fakeCursorNSWindowController.window
-        
-    }
+    let fakeCursorController = FakeCursorController()
     
     func applicationDidChangeScreenParameters(_ notification: Notification) {
         
 //        hideCursor()
         
-        createFakeCursor()
+        let fakeCursorController = FakeCursorController()
+        fakeCursorController.createFakeCursor()
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
@@ -49,7 +32,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         
 //        hideCursor()
         
-        createFakeCursor()
+        let fakeCursorController = FakeCursorController()
+        fakeCursorController.createFakeCursor()
     }
     
 }

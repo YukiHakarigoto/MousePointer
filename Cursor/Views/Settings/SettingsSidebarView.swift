@@ -14,14 +14,14 @@ struct SettingsSidebarView: View {
     
     var body: some View {
         List(selection: $globalStore.settingsPanel) {
-            Section {
-                Pro
-            }
+//            Section {
+//                Pro
+//            }
             
             Section {
 //                TestNav
                 GeneralNav
-                LightingNav
+                CursorNav
                 ScreenCornersNav
             }
             
@@ -73,14 +73,14 @@ extension SettingsSidebarView {
         }
     }
     
-    private var LightingNav : some View {
+    private var CursorNav : some View {
         if #available(macOS 14.0, *) {
-            NavigationLink(value: SettingsPanel.light) {
-                SettingListLabelComponent(title: .localized("Lighting"), leftIconSymbol: "lightbulb.max.fill", leftIconSize: 14, leftIconColor: Color(hex: "#76D6FF"))
+            NavigationLink(value: SettingsPanel.cursor) {
+                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 8, leftIconColor: Color(hex: "#76D6FF"))
             }
         } else {
-            NavigationLink(value: SettingsPanel.light) {
-                SettingListLabelComponent(title: .localized("Lighting"), leftIconSymbol: "lightbulb.fill", leftIconSize: 8, leftIconColor: Color(hex: "#76D6FF"))
+            NavigationLink(value: SettingsPanel.cursor) {
+                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 8, leftIconColor: Color(hex: "#76D6FF"))
             }
         }
     }

@@ -21,6 +21,8 @@
 		66D7F2242B773F6A0066EF35 /* FakeCursorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F2232B773F6A0066EF35 /* FakeCursorView.swift */; };
 		66D7F2262B774C480066EF35 /* NoneInteractNSWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F2252B774C480066EF35 /* NoneInteractNSWindow.swift */; };
 		66D7F2292B774ED10066EF35 /* FakeCursorNSWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F2282B774ED10066EF35 /* FakeCursorNSWindowController.swift */; };
+		66D7F22D2B78D3540066EF35 /* SettingsCursorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F22C2B78D3540066EF35 /* SettingsCursorView.swift */; };
+		66D7F22F2B78EC350066EF35 /* FakeCursorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F22E2B78EC350066EF35 /* FakeCursorController.swift */; };
 		66E416A82B733A060069F8BD /* Pow in Frameworks */ = {isa = PBXBuildFile; productRef = 66E416A72B733A060069F8BD /* Pow */; };
 		66E416AC2B734D5A0069F8BD /* GlobalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E416AB2B734D5A0069F8BD /* GlobalStore.swift */; };
 		66E416AE2B734E2F0069F8BD /* SettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E416AD2B734E2F0069F8BD /* SettingsPanel.swift */; };
@@ -45,6 +47,8 @@
 		66D7F2232B773F6A0066EF35 /* FakeCursorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCursorView.swift; sourceTree = "<group>"; };
 		66D7F2252B774C480066EF35 /* NoneInteractNSWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoneInteractNSWindow.swift; sourceTree = "<group>"; };
 		66D7F2282B774ED10066EF35 /* FakeCursorNSWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCursorNSWindowController.swift; sourceTree = "<group>"; };
+		66D7F22C2B78D3540066EF35 /* SettingsCursorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCursorView.swift; sourceTree = "<group>"; };
+		66D7F22E2B78EC350066EF35 /* FakeCursorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCursorController.swift; sourceTree = "<group>"; };
 		66E416AB2B734D5A0069F8BD /* GlobalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalStore.swift; sourceTree = "<group>"; };
 		66E416AD2B734E2F0069F8BD /* SettingsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPanel.swift; sourceTree = "<group>"; };
 		66E416AF2B734F810069F8BD /* SettingsSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSidebarView.swift; sourceTree = "<group>"; };
@@ -139,6 +143,7 @@
 		66D7F2272B774E760066EF35 /* FakeCursor */ = {
 			isa = PBXGroup;
 			children = (
+				66D7F22E2B78EC350066EF35 /* FakeCursorController.swift */,
 				66D7F2232B773F6A0066EF35 /* FakeCursorView.swift */,
 				66D7F2282B774ED10066EF35 /* FakeCursorNSWindowController.swift */,
 			);
@@ -160,6 +165,7 @@
 				66E416AD2B734E2F0069F8BD /* SettingsPanel.swift */,
 				66E416AF2B734F810069F8BD /* SettingsSidebarView.swift */,
 				66E416B12B7350020069F8BD /* SettingsView.swift */,
+				66D7F22C2B78D3540066EF35 /* SettingsCursorView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -264,6 +270,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				66D7F22F2B78EC350066EF35 /* FakeCursorController.swift in Sources */,
 				66E416B02B734F810069F8BD /* SettingsSidebarView.swift in Sources */,
 				66D7F2262B774C480066EF35 /* NoneInteractNSWindow.swift in Sources */,
 				665F8FF22B6BB70B00CF1396 /* Constants.swift in Sources */,
@@ -272,6 +279,7 @@
 				665F8FED2B6BAFEB00CF1396 /* AppDelegate.swift in Sources */,
 				665F8FF02B6BB04100CF1396 /* Storage.swift in Sources */,
 				665275D42B4309C00003F55A /* ContentView.swift in Sources */,
+				66D7F22D2B78D3540066EF35 /* SettingsCursorView.swift in Sources */,
 				66D7F2242B773F6A0066EF35 /* FakeCursorView.swift in Sources */,
 				665F8FF42B6CC37A00CF1396 /* ShowAndHideCursor.swift in Sources */,
 				66E416B52B7353550069F8BD /* MenuBarView.swift in Sources */,

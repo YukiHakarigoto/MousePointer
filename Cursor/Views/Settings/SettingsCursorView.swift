@@ -1,0 +1,56 @@
+//
+//  SettingsCursorView.swift
+//  Cursor
+//
+//  Created by YukiHakarigoto on 11/2/24.
+//
+
+import SwiftUI
+import YukiPackage
+
+struct SettingsCursorView: View {
+    @StateObject private var storage = Storage.shared
+    @EnvironmentObject private var globalStore : GlobalStore
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                ZStack {
+                    Form {
+                        Section {
+                            CursorSwitch
+                        }
+                    }
+#if os(macOS)
+                    .formStyle(.grouped)
+#endif
+                }
+            }
+        }
+        .navigationTitle("Cursor")
+#if !os(macOS)
+        .navigationBarTitleDisplayMode(.inline)
+#endif
+    }
+}
+
+//#Preview {
+//    SettingsCursorView()
+//}
+
+// MARK: Components
+extension SettingsCursorView {
+    
+    private var CursorSwitch : some View {
+
+        Toggle(isOn: $storage.cursorSwitch) {
+            SettingListLabelComponent(macOSBig: true, title: .localized("Cursor"), subTitleV: .localized("Ever-looping strip lights surrounds your screen"), leftIconSymbol: "cursorarrow", leftIconSize: 9, leftIconColor: Color(hex: "#76D6FF"))
+        }
+        .controlSize(.large)
+//            .task(id: storage.cursorSwitch, priority: .userInitiated, {
+//                appDelegate.clearStripLight()
+//                appDelegate.createStripLight()
+//            })
+    }
+    
+}

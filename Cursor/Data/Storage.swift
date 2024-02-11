@@ -11,6 +11,10 @@ import SwiftUI
 // App Storage 存储名
 enum AppStorageName : String {
     case first_launch
+    
+    enum cursor: String {
+        case cursor_switch
+    }
 }
 
 class Storage: ObservableObject {
@@ -18,5 +22,10 @@ class Storage: ObservableObject {
     
     // 首次运行
     @AppStorage(AppStorageName.first_launch.rawValue) var firstLaunch: Bool = true
+    
+    // 通用设置
+    
+    // Cursor
+    @AppStorage(AppStorageName.cursor.cursor_switch.rawValue) var cursorSwitch: Bool = true
     
 }

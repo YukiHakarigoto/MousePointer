@@ -30,8 +30,8 @@ struct SettingsView: View {
                         AboutView()
                     case .general:
                         EmptyView()
-                    case .light:
-                        EmptyView()
+                    case .cursor:
+                        SettingsCursorView()
                     case .corner:
                         EmptyView()
                     }
