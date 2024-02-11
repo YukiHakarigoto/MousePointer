@@ -1,36 +1,39 @@
-////
-////  FakeCursorNSWindowController.swift
-////  Cursor
-////
-////  Created by YukiHakarigoto on 10/2/24.
-////
 //
-//import AppKit
-//import Foundation
+//  FakeCursorNSWindowController.swift
+//  Cursor
 //
-//class FakeCursorNSWindowController: NSWindowController {
-//    override init(window: NSWindow?) {
-//        super.init(window: window)
-//        contentViewController = FireworkViewController()
-//    }
+//  Created by YukiHakarigoto on 10/2/24.
 //
-//    @available(*, unavailable)
-//    required init?(coder _: NSCoder) { fatalError() }
-//
-//    convenience init(screen: NSScreen) {
-//        let window = NoneInteractNSWindow(
-//            contentRect: screen.frame,
-//            styleMask: [.borderless, .fullSizeContentView],
-//            backing: .buffered,
-//            defer: false,
-//            screen: screen
-//        )
-//        self.init(window: window)
-//    }
-//}
-//
-//class FireworkViewController: NSViewController {
-//    override func loadView() {
-//        view =
-//    }
-//}
+
+import AppKit
+import Foundation
+import SwiftUI
+
+class FakeCursorNSWindowController: NSWindowController {
+    
+    override init(window: NSWindow?) {
+        super.init(window: window)
+        contentViewController = FireworkViewController()
+        
+    }
+    
+    @available(*, unavailable)
+    required init?(coder _: NSCoder) { fatalError() }
+    
+    convenience init(screen: NSScreen) {
+        let window = NoneInteractNSWindow(
+            contentRect: screen.frame,
+            styleMask: [.borderless, .fullSizeContentView],
+            backing: .buffered,
+            defer: false,
+            screen: screen
+        )
+        self.init(window: window)
+    }
+}
+
+class FireworkViewController: NSViewController {
+    override func loadView() {
+        view = NSHostingView(rootView: FakeCursorView())
+    }
+}

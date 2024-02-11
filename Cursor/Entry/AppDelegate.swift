@@ -19,19 +19,26 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         let screens: [NSScreen] = NSScreen.screens
         
         for screen in screens {
-            let window: NSWindow = NoneInteractNSWindow(contentRect: screen.frame, styleMask: [.borderless, .fullSizeContentView, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false, screen: screen)
             
-            // 嵌入 SwiftUI View
-            let contentView = NSHostingView(rootView: FakeCursorView(screen: screen))
-            window.contentView = contentView
+            let fakeCursorNSWindowController = FakeCursorNSWindowController(screen: screen)
+            
             // 窗口焦点
-            window.orderFront(self) // 显示，避免被隐藏
+            fakeCursorNSWindowController.window?.orderFront(self) // 显示，避免被隐藏
+            // 位置
+            fakeCursorNSWindowController.window?.setFrameOrigin(NSEvent.mouseLocation)
             
-//            window.setFrameOrigin(screen.frame.origin)
-//            print(screen.frame.origin)
-            window.setFrameOrigin(NSEvent.mouseLocation)
+            globalStore.fakeCursorWindow = fakeCursorNSWindowController.window
             
-            globalStore.fakeCursorWindow = window
+//            let window: NSWindow = NoneInteractNSWindow(contentRect: screen.frame, styleMask: [.borderless, .fullSizeContentView, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false, screen: screen)
+//            // 嵌入 SwiftUI View
+//            let contentView = NSHostingView(rootView: FakeCursorView())
+//            window.contentView = contentView
+//            // 窗口焦点
+//            window.orderFront(self) // 显示，避免被隐藏
+//            // 位置
+//            window.setFrameOrigin(NSEvent.mouseLocation)
+//            
+//            globalStore.fakeCursorWindow = window
         }
     }
     

@@ -21,8 +21,6 @@ struct MenuBarView: View {
         
         Divider()
         
-//                AboutButton
-        
         QuitAppButton
     }
 }
@@ -68,17 +66,6 @@ extension MenuBarView {
         }
     }
     
-    private var AboutButton : some View {
-        Button(action: {
-            // SettingsLink套Button无效果
-            //                    globalStore.settingsPanel = SettingsPanel.about
-            // 原生关于页面
-            NSApp.orderFrontStandardAboutPanel()
-        }, label: {
-            Text("About \(appNameLocalized)")
-        })
-    }
-    
     private var QuitAppButton : some View {
         Button(action: {
             NSApplication.shared.terminate(nil)
@@ -92,4 +79,5 @@ extension MenuBarView {
 
 // MARK: Functions
 extension MenuBarView {
+    
 }

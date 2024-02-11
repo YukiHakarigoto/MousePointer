@@ -25,15 +25,15 @@ func hideCursor() {
             
             //            CGDisplayHideCursor(CGMainDisplayID())
             
-//            NSCursor.hide()
+            //            NSCursor.hide()
             
             // 光标坐标
-//            print(NSEvent.mouseLocation)
-//            Thread.sleep(forTimeInterval: 1)
+            //            print(NSEvent.mouseLocation)
+            //            Thread.sleep(forTimeInterval: 1)
             
             
             // 始终循环执行，避免有显示
-//            Thread.sleep(forTimeInterval: 0.001)
+            //            Thread.sleep(forTimeInterval: 0.001)
         }
     }
 }

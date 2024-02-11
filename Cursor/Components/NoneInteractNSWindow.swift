@@ -20,7 +20,7 @@ class NoneInteractNSWindow: NSWindow {
             backing: backing,
             defer: flag
         )
-
+        
         isOpaque = false
         alphaValue = 1
         titleVisibility = .hidden
@@ -37,11 +37,11 @@ class NoneInteractNSWindow: NSWindow {
         level = .screenSaver + 100
         hasShadow = false
     }
-
+    
     override var canBecomeKey: Bool {
         false
     }
-
+    
     override var canBecomeMain: Bool {
         false
     }
