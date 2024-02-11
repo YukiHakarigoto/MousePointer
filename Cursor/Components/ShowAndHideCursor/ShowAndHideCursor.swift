@@ -48,3 +48,17 @@ func hideCursor() {
             NSCursor.hide()
     }
 }
+
+func showCursor() {
+    DispatchQueue.global().async {
+            // 后台对光标隐藏操作
+            CGSSetConnectionProperty(
+                _CGSDefaultConnection(),
+                _CGSDefaultConnection(),
+                "SetsCursorInBackground" as CFString,
+                kCFBooleanTrue
+            );
+        
+            NSCursor.unhide()
+    }
+}
