@@ -14,6 +14,8 @@ class FakeCursorController: ObservableObject {
     
     func createFakeCursor() -> Void {
         
+        guard storage.cursorSwitch else { return }
+        
         guard let screen = NSScreen.main else {
             fatalError("unable to locate main screen")
         }

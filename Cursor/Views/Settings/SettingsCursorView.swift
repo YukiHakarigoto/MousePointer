@@ -47,10 +47,11 @@ extension SettingsCursorView {
             SettingListLabelComponent(macOSBig: true, title: .localized("Cursor"), subTitleV: .localized("Ever-looping strip lights surrounds your screen"), leftIconSymbol: "cursorarrow", leftIconSize: 9, leftIconColor: Color(hex: "#76D6FF"))
         }
         .controlSize(.large)
-//            .task(id: storage.cursorSwitch, priority: .userInitiated, {
-//                appDelegate.clearStripLight()
-//                appDelegate.createStripLight()
-//            })
+            .task(id: storage.cursorSwitch, priority: .userInitiated, {
+                let fakeCursorController = FakeCursorController()
+                fakeCursorController.clearFakeCursor()
+                fakeCursorController.createFakeCursor()
+            })
     }
     
 }
