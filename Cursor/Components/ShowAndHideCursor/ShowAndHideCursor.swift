@@ -45,7 +45,13 @@ func hideCursor() {
             
             //            CGDisplayHideCursor(CGMainDisplayID())
             
-            NSCursor.hide()
+//            NSCursor.hide()
+        
+        let image = NSImage(named: "TestCursor")
+        image!.size = NSSize(width: 30, height: 30) 
+        let cursor = NSCursor(image: image!, hotSpot: .zero)
+        cursor.set()
+        
     }
 }
 

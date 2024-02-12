@@ -11,20 +11,31 @@ struct FakeCursorView: View {
     @StateObject private var globalStore = GlobalStore.shared
     
     // CPU 5%~
-    let timer = Timer.publish(every: 0.01, on: .main, in: .common).autoconnect()
+//    let timer = Timer.publish(every: 0.01, on: .main, in: .common).autoconnect()
     // CPU 15%~
 //    let timer = Timer.publish(every: 0.001, on: .main, in: .common).autoconnect()
+    // FPS60
+//    let timer = Timer.publish(every: 0.017, on: .main, in: .common).autoconnect()
+    // FPS120
+    let timer = Timer.publish(every: 0.008, on: .main, in: .common).autoconnect()
     
     var body: some View {
         ZStack {
-            Image(nsImage: NSImage(named: "TestCursor")!)
-                .resizable()
-                .frame(width: 50,height: 50)
+//            Image(nsImage: NSImage(named: "TestCursor")!)
+//                .resizable()
+//                .frame(width: 30,height: 30)
         }
         .onReceive(timer) { _ in
-            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y - 50))
+//            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y - 30))
+            
+            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x - 30/2, y: NSEvent.mouseLocation.y - 30/2))
             
             hideCursor()
+            
+//            let image = NSImage(named: "TestCursor")
+//            let cursor = NSCursor(image: image!, hotSpot: .zero)
+//            cursor.set()
+            
         }
     }
 }

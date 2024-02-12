@@ -20,9 +20,9 @@ struct CursorApp: App {
     
     var body: some Scene {
         
-        //        WindowGroup {
-        //            ContentView()
-        //        }
+//                WindowGroup {
+//                    ContentView()
+//                }
         
         MenuBarExtra {
             MenuBarView()
