@@ -92,8 +92,8 @@
 			children = (
 				665275DA2B4309C20003F55A /* Cursor.entitlements */,
 				665275D52B4309C20003F55A /* Assets.xcassets */,
-				665275D32B4309C00003F55A /* ContentView.swift */,
 				665275D72B4309C20003F55A /* Preview Content */,
+				66D7F2302B7B22D40066EF35 /* Test */,
 				665F8FE22B6BA0DC00CF1396 /* Entry */,
 				665F8FEE2B6BB02B00CF1396 /* Data */,
 				66E416B32B73534A0069F8BD /* MenuBar */,
@@ -148,6 +148,14 @@
 				66D7F2282B774ED10066EF35 /* FakeCursorNSWindowController.swift */,
 			);
 			path = FakeCursor;
+			sourceTree = "<group>";
+		};
+		66D7F2302B7B22D40066EF35 /* Test */ = {
+			isa = PBXGroup;
+			children = (
+				665275D32B4309C00003F55A /* ContentView.swift */,
+			);
+			path = Test;
 			sourceTree = "<group>";
 		};
 		66E416A92B73423C0069F8BD /* Views */ = {

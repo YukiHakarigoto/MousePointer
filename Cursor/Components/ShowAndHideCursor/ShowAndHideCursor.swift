@@ -47,10 +47,20 @@ func hideCursor() {
             
 //            NSCursor.hide()
         
-        let image = NSImage(named: "TestCursor")
-        image!.size = NSSize(width: 30, height: 30) 
-        let cursor = NSCursor(image: image!, hotSpot: .zero)
-        cursor.set()
+        // 修改光标图片
+//        let image = NSImage(named: "TestCursor")
+//        image!.size = NSSize(width: 30, height: 30)
+//        let cursor = NSCursor(image: image!, hotSpot: .zero)
+//        cursor.set()
+        
+//        let Ccursor = NSCursor.current
+//        print(Ccursor.debugDescription) // 显示光标图片的名称（有bug，仅 arrow）
+//        print(Ccursor.image.description) // 光标图片参数
+        
+        // 通过设置”指针大小“来修改尺寸，也没有改变size的数值
+//        let Ccursor = NSCursor.currentSystem?.image
+//        print("---")
+//        print(Ccursor?.size)
         
     }
 }
