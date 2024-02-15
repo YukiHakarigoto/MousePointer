@@ -32,6 +32,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         
 //        hideCursor()
         
+        LoopTask.shared.start()
+        
         let fakeCursorController = FakeCursorController()
         fakeCursorController.createFakeCursor()
     }

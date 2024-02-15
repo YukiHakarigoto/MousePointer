@@ -51,6 +51,14 @@ extension SettingsCursorView {
                 let fakeCursorController = FakeCursorController()
                 fakeCursorController.clearFakeCursor()
                 fakeCursorController.createFakeCursor()
+                
+                if storage.cursorSwitch {
+                    LoopTask.shared.start()
+                } else {
+                    LoopTask.shared.stop()
+                    print("stop")
+                }
+                
             })
     }
     
