@@ -42,24 +42,23 @@ struct SettingsCursorView: View {
 extension SettingsCursorView {
     
     private var CursorSwitch : some View {
-
+        
         Toggle(isOn: $storage.cursorSwitch) {
             SettingListLabelComponent(macOSBig: true, title: .localized("Cursor"), subTitleV: .localized("Ever-looping strip lights surrounds your screen"), leftIconSymbol: "cursorarrow", leftIconSize: 9, leftIconColor: Color(hex: "#76D6FF"))
         }
         .controlSize(.large)
-            .task(id: storage.cursorSwitch, priority: .userInitiated, {
-                let fakeCursorController = FakeCursorController()
-                fakeCursorController.clearFakeCursor()
-                fakeCursorController.createFakeCursor()
-                
-                if storage.cursorSwitch {
-                    LoopTask.shared.start()
-                } else {
-                    LoopTask.shared.stop()
-                    print("stop")
-                }
-                
-            })
+        .task(id: storage.cursorSwitch, priority: .userInitiated, {
+            let fakeCursorController = FakeCursorController()
+            fakeCursorController.clearFakeCursor()
+            fakeCursorController.createFakeCursor()
+            
+            if storage.cursorSwitch {
+                ShowAndHideCursor.shared.start()
+            } else {
+                ShowAndHideCursor.shared.stop()
+            }
+            
+        })
     }
     
 }

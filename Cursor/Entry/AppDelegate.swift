@@ -19,7 +19,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     
     func applicationDidChangeScreenParameters(_ notification: Notification) {
         
-//        hideCursor()
+        //        hideCursor()
         
         let fakeCursorController = FakeCursorController()
         fakeCursorController.createFakeCursor()
@@ -28,11 +28,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         AppDelegate.shared = self
         
-//        NSApp.setActivationPolicy(.prohibited)
+        //        NSApp.setActivationPolicy(.prohibited)
         
-//        hideCursor()
+        CursorSetsCursorInBackground()
         
-        LoopTask.shared.start()
+        ShowAndHideCursor.shared.start()
         
         let fakeCursorController = FakeCursorController()
         fakeCursorController.createFakeCursor()

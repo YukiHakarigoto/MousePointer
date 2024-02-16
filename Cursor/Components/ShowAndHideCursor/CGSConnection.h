@@ -17,6 +17,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
+// https://github.com/inseven/tinyboard/blob/main/macos/TinyBoard/Utilities/CGSConnection.h
 
 #ifndef CGSConnection_h
 #define CGSConnection_h
