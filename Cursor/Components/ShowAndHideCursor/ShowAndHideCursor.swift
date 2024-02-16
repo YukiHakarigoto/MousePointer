@@ -9,6 +9,8 @@ import AppKit
 
 class ShowAndHideCursor {
     
+    let storage = Storage.shared
+    
     static let shared = ShowAndHideCursor()
     
     private var task: DispatchWorkItem?
@@ -16,6 +18,8 @@ class ShowAndHideCursor {
     func start() {
         
         NSCursor.hide()
+        
+        print("hidding")
         
         task = DispatchWorkItem { [weak self] in
             // task loop logic
@@ -32,6 +36,28 @@ class ShowAndHideCursor {
         NSCursor.unhide()
         NSCursor.unhide()
         NSCursor.unhide()
+        NSCursor.unhide()
+        NSCursor.unhide()
+        NSCursor.unhide()
+        NSCursor.unhide()
+        NSCursor.unhide()
+        NSCursor.unhide()
+        NSCursor.pop()
+        NSCursor.current.set()
+            
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            NSCursor.unhide()
+            NSCursor.unhide()
+            NSCursor.unhide()
+            NSCursor.unhide()
+            NSCursor.unhide()
+            NSCursor.pop()
+            NSCursor.current.set()
+        }
+            
+        
+        print("stop hide")
     }
     
 }

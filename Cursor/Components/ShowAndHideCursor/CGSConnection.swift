@@ -8,7 +8,7 @@
 import Foundation
 
 func CursorSetsCursorInBackground() {
-    // 对光标操作，后台时也生效
+    // 对光标的操作，后台时也生效
     CGSSetConnectionProperty(
         _CGSDefaultConnection(),
         _CGSDefaultConnection(),

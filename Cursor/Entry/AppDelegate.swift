@@ -21,7 +21,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         
         //        hideCursor()
         
-        let fakeCursorController = FakeCursorController()
         fakeCursorController.createFakeCursor()
     }
     
@@ -32,9 +31,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         
         CursorSetsCursorInBackground()
         
-        ShowAndHideCursor.shared.start()
+        if storage.cursorSwitch {
+            ShowAndHideCursor.shared.start()
+        } else {
+            ShowAndHideCursor.shared.stop()
+        }
         
-        let fakeCursorController = FakeCursorController()
         fakeCursorController.createFakeCursor()
     }
     

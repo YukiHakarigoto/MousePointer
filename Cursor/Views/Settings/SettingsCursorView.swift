@@ -47,18 +47,31 @@ extension SettingsCursorView {
             SettingListLabelComponent(macOSBig: true, title: .localized("Cursor"), subTitleV: .localized("Ever-looping strip lights surrounds your screen"), leftIconSymbol: "cursorarrow", leftIconSize: 9, leftIconColor: Color(hex: "#76D6FF"))
         }
         .controlSize(.large)
-        .task(id: storage.cursorSwitch, priority: .userInitiated, {
+//        .task(id: storage.cursorSwitch, priority: .userInitiated, {
+//            let fakeCursorController = FakeCursorController()
+//            fakeCursorController.clearFakeCursor()
+//            fakeCursorController.createFakeCursor()
+//            
+//            ShowAndHideCursor.shared.stop()
+//            if storage.cursorSwitch {
+//                print("storage.cursorSwitch true")
+//                ShowAndHideCursor.shared.start()
+//            }
+//            
+//        })
+        
+        .onChange(of: storage.cursorSwitch, initial: false) { oldValue, newValue in
             let fakeCursorController = FakeCursorController()
             fakeCursorController.clearFakeCursor()
             fakeCursorController.createFakeCursor()
             
-            if storage.cursorSwitch {
+            if newValue {
                 ShowAndHideCursor.shared.start()
             } else {
                 ShowAndHideCursor.shared.stop()
             }
-            
-        })
+        }
+        
     }
     
 }
