@@ -12,5 +12,5 @@ enum SettingsPanel: Hashable {
     case about
     case general
     case cursor
-    case corner
+    case experiment
 }

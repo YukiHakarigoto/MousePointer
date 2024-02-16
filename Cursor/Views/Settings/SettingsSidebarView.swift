@@ -22,7 +22,13 @@ struct SettingsSidebarView: View {
 //                TestNav
                 GeneralNav
                 CursorNav
-                ScreenCornersNav
+                ClickNav
+                MotionNav
+                PetNav
+                AutoNav
+                CreateNav
+                WorkshopNav
+                ExperimentNav
             }
             
             SettingsSidebarListSectionEssentials(urlString: "https://apps.apple.com/us/app/id6473619527")
@@ -76,30 +82,54 @@ extension SettingsSidebarView {
     private var CursorNav : some View {
         if #available(macOS 14.0, *) {
             NavigationLink(value: SettingsPanel.cursor) {
-                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 8, leftIconColor: Color(hex: "#76D6FF"))
+                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 7, leftIconColor: Color(hex: "#76D6FF"))
             }
         } else {
             NavigationLink(value: SettingsPanel.cursor) {
-                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 8, leftIconColor: Color(hex: "#76D6FF"))
+                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 7, leftIconColor: Color(hex: "#76D6FF"))
             }
         }
     }
     
-    private var PatternNav : some View {
+    private var ClickNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Pattern"), leftIconSymbol: "rhombus.fill", leftIconSize: 10, leftIconColor: .indigo)
+            SettingListLabelComponent(title: .localized("Click"), leftIconSymbol: "cursorarrow.click.2", leftIconSize: 13, leftIconColor: .yellow)
         }
     }
     
-    private var ScreenCornersNav : some View {
-        if #available(macOS 14.0, *) {
-            NavigationLink(value: SettingsPanel.corner) {
-                SettingListLabelComponent(title: .localized("Screen Corners"), leftIconSymbol: "button.roundedtop.horizontal.fill", leftIconSize: 12, leftIconColor: Color(hex: "#FF7E79"))
-            }
-        } else {
-            NavigationLink(value: SettingsPanel.corner) {
-                SettingListLabelComponent(title: .localized("Screen Corners"), leftIconSymbol: "rectangle.roundedtop.fill", leftIconSize: 12, leftIconColor: Color(hex: "#FF7E79"))
-            }
+    private var MotionNav: some View {
+        NavigationLink(value: SettingsPanel.general) {
+            SettingListLabelComponent(title: .localized("Motion"), leftIconSymbol: "cursorarrow.motionlines", leftIconSize: 12, leftIconColor: .orange)
+        }
+    }
+    
+    private var PetNav: some View {
+        NavigationLink(value: SettingsPanel.general) {
+            SettingListLabelComponent(title: .localized("Pet"), leftIconSymbol: "cat.fill", leftIconSize: 12, leftIconColor: .green)
+        }
+    }
+    
+    private var AutoNav: some View {
+        NavigationLink(value: SettingsPanel.general) {
+            SettingListLabelComponent(title: .localized("Auto"), leftIconSymbol: "computermouse.fill", leftIconSize: 8, leftIconColor: .blue)
+        }
+    }
+    
+    private var CreateNav: some View {
+        NavigationLink(value: SettingsPanel.general) {
+            SettingListLabelComponent(title: .localized("Creating Cursor"), leftIconSymbol: "paintbrush.fill", leftIconSize: 12, leftIconColor: .pink)
+        }
+    }
+    
+    private var WorkshopNav: some View {
+        NavigationLink(value: SettingsPanel.general) {
+            SettingListLabelComponent(title: .localized("Workshop"), leftIconSymbol: "sparkles.rectangle.stack.fill", leftIconSize: 14, leftIconColor: .purple)
+        }
+    }
+    
+    private var ExperimentNav: some View {
+        NavigationLink(value: SettingsPanel.experiment) {
+            SettingListLabelComponent(title: .localized("Experiment"), leftIconSymbol: "atom", leftIconSize: 14, leftIconColor: .indigo)
         }
     }
     

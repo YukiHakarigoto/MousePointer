@@ -32,7 +32,7 @@ struct SettingsView: View {
                         EmptyView()
                     case .cursor:
                         SettingsCursorView()
-                    case .corner:
+                    case .experiment:
                         EmptyView()
                     }
                 } else {
