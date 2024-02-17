@@ -20,6 +20,8 @@ struct FakeCursorView: View {
     // FPS120
     let timer = Timer.publish(every: 0.008, on: .main, in: .common).autoconnect()
     
+    @State private var previousSize = NSCursor.currentSystem?.image.size
+    
     var body: some View {
         ZStack {
             Image(nsImage: NSImage(named: "TestCursor")!)
@@ -28,14 +30,26 @@ struct FakeCursorView: View {
         }
         .onReceive(timer) { _ in
             
-            // 设置为系统光标位置
+//             设置为系统光标位置
             globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y - 30))
-            //            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x - 30/2, y: NSEvent.mouseLocation.y - 30/2))
+//            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x - 30/2, y: NSEvent.mouseLocation.y - 30/2))
             
             // 直接设置系统光标图片
             //            let image = NSImage(named: "TestCursor")
             //            let cursor = NSCursor(image: image!, hotSpot: .zero)
             //            cursor.set()
+            
+//            let CursorCurrentSystemImageSize = NSCursor.currentSystem?.image.size
+//            print("---")
+//            print(CursorCurrentSystemImageSize)
+            
+            let currentSize = NSCursor.currentSystem?.image.size
+              
+              if previousSize != currentSize {
+                print("Cursor size changed: \(currentSize)")
+                previousSize = currentSize
+              }
+            
         }
     }
 }
