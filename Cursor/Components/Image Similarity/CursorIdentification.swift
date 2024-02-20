@@ -16,7 +16,6 @@ struct ModelData : Identifiable{
     public var distance : String = "NA"
 }
 
-
 var sourceImage = "cursor_source"
 
 var modelData = [
@@ -29,8 +28,10 @@ var modelData = [
     ModelData(id: 6, imageName: "cursor_7"),
 ]
 
-func processImages()
-{
+
+// TODO: 开启app计算保存的样式图片的特征值；当前状态对比保存的特征值们；返回最匹配的当前状态的光标类型；视图位置调用对应效果
+
+func comparisonCursorImages(sourceImage: Image) {
     
     guard modelData.count > 0 else{
         return
@@ -39,14 +40,14 @@ func processImages()
     var observation : VNFeaturePrintObservation?
     var sourceObservation : VNFeaturePrintObservation?
     
-    sourceObservation = featureprintObservationForImage(image: Image(nsImage: NSImage(named: sourceImage)!))
+//    sourceObservation = featureprintObservationForImage(image: sourceImage)
     
     var tempData = modelData
     
     tempData = modelData.enumerated().map { (i,m) in
         var model = m
         if let uiimage = NSImage(named: model.imageName) {
-            observation = featureprintObservationForImage(image: Image(nsImage: uiimage))
+//            observation = featureprintObservationForImage(image: Image(nsImage: uiimage))
             
             do{
                 var distance = Float(0)
@@ -64,5 +65,7 @@ func processImages()
     }
     
     modelData = tempData.sorted(by: {Float($0.distance)! < Float($1.distance)!})
+    
+    // 返回 modelData.first?.imageName 的光标类型
 }
 

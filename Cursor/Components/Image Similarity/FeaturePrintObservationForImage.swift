@@ -9,8 +9,9 @@ import Foundation
 import Vision
 import SwiftUI
 
-func featureprintObservationForImage(image: Image) -> VNFeaturePrintObservation? {
-    let requestHandler = VNImageRequestHandler(cgImage: image as! CGImage, options: [:])
+// 图片得出特征值
+func featureprintObservationForImage(image: CGImage) -> VNFeaturePrintObservation? {
+    let requestHandler = VNImageRequestHandler(cgImage: image, options: [:])
     let request = VNGenerateImageFeaturePrintRequest()
     do {
         try requestHandler.perform([request])
@@ -20,3 +21,11 @@ func featureprintObservationForImage(image: Image) -> VNFeaturePrintObservation?
         return nil
     }
 }
+
+//// NSImage 转换为 CGFloat
+//func NSImageToCGImage(image: NSImage?) -> CGImage? {
+//    guard let image = NSImage(named: "Icon") else { return nil }
+//    
+//    let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
+//    return cgImage
+//}

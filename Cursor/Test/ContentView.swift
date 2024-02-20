@@ -15,6 +15,8 @@ struct ContentView: View {
     @State var cursorImage: NSImage?
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    @State var testCursorImage: NSImage?
+    
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -23,12 +25,22 @@ struct ContentView: View {
             Text("Hello, world!")
             
             Image(nsImage: cursorImage ?? NSImage(named: "TestCursor")!)
+            
+            Image(nsImage: testCursorImage ?? NSImage(named: "TestCursor")!)
         }
         .padding()
         .onReceive(timer) { _ in
             cursorImage = NSCursor.currentSystem?.image
-            print(cursorImage ?? "")
+//            print(cursorImage ?? "")
             //            print("timerFresh:\(timer)")
+        }
+        .onAppear {
+          if let url = Bundle.main.url(forResource: "BUSY_L", withExtension: "cur"),
+             let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+             let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) {
+            
+            testCursorImage = NSImage(cgImage: cgImage, size: .zero)
+          }
         }
     }
 }

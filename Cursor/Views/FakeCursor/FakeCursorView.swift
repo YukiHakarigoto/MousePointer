@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import Foundation
+import ImageIO
 
 struct FakeCursorView: View {
     @StateObject private var storage = Storage.shared
@@ -24,9 +26,24 @@ struct FakeCursorView: View {
     
     var body: some View {
         ZStack {
-            Image(nsImage: NSImage(named: "TestCursor")!)
+//            Image(nsImage: NSImage(named: "TestCursor")!)
+            Image("TestCursor")
                 .resizable()
                 .frame(width: 30,height: 30)
+        }
+        .onAppear {
+//            if let image = NSImage(named: "TestCursor"){
+//                let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
+//                let observation = featureprintObservationForImage(image: cgImage!)
+//                print(observation)
+//            }
+            
+            let observation = featureprintObservationForImage(image: NSImage(named: "TestCursor")!.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
+            print(observation)
+            
+//            let observation = featureprintObservationForImage(image: NSImageToCGImage(image: NSImage(named: "TestCursor")))
+//            print(observation)
+            
         }
         .onReceive(timer) { _ in
             
@@ -46,7 +63,7 @@ struct FakeCursorView: View {
             let currentSize = NSCursor.currentSystem?.image.size
               
               if previousSize != currentSize {
-                print("Cursor size changed: \(currentSize)")
+//                print("Cursor size changed: \(currentSize)")
                 previousSize = currentSize
               }
             
