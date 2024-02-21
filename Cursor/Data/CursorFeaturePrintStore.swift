@@ -31,10 +31,41 @@ class CursorFeaturePrintStore : ObservableObject {
             let observation = featureprintObservationForImage(image: NSImage(named: cursorTypeSampleData[i].imageName)!.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
             
             cursorTypeSampleData[i].featurePrintObservation = observation
-            print(observation)
+//            print(observation)
         }
-        print(cursorTypeSampleData)
+//        print(cursorTypeSampleData)
     }
+
+    func comparisonCursorImages(sourceImage: NSImage?) -> CursorType {
+        guard let sourceImage = sourceImage else { return .Arrow }
+        
+        var sourceObservation : VNFeaturePrintObservation?
+        sourceObservation = featureprintObservationForImage(image: sourceImage.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
+        
+        var tempData = cursorTypeSampleData
+        
+        for i in tempData.indices {
+            do{
+                var distance = Float(0)
+                if let sourceObservation = sourceObservation{
+                    try tempData[i].featurePrintObservation?.computeDistance(&distance, to: sourceObservation)
+                    tempData[i].distance = "\(distance)"
+                }
+            }catch{
+                print("errror occurred..")
+            }
+        }
+        
+//        print(tempData)
+//        print("---")
+//        print(cursorTypeSampleData)
+        
+        // 返回 modelData.first?.imageName 的光标类型
+        let temp = tempData.sorted(by: {Float($0.distance)! < Float($1.distance)!}).first
+        
+        return  temp?.type ?? .Arrow
+    }
+
     
 }
 
@@ -43,6 +74,7 @@ struct CursorTypeSample : Identifiable{
     public let type: CursorType
     public var imageName : String
     public var featurePrintObservation : VNFeaturePrintObservation?
+    public var distance : String = "NA"
 }
 
 enum CursorType : String {

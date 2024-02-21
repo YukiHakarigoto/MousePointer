@@ -12,6 +12,7 @@ import ImageIO
 struct FakeCursorView: View {
     @StateObject private var storage = Storage.shared
     @StateObject private var globalStore = GlobalStore.shared
+    @StateObject private var cursorFeaturePrintStore = CursorFeaturePrintStore.shared
     
     // CPU 5%~
     //    let timer = Timer.publish(every: 0.01, on: .main, in: .common).autoconnect()
@@ -64,6 +65,9 @@ struct FakeCursorView: View {
               
               if previousSize != currentSize {
 //                print("Cursor size changed: \(currentSize)")
+                  let currentType = cursorFeaturePrintStore.comparisonCursorImages(sourceImage: NSCursor.currentSystem?.image)
+                  print(currentType)
+                  
                 previousSize = currentSize
               }
             
