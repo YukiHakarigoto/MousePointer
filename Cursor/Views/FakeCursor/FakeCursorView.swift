@@ -28,9 +28,30 @@ struct FakeCursorView: View {
     var body: some View {
         ZStack {
 //            Image(nsImage: NSImage(named: "TestCursor")!)
-            Image("TestCursor")
-                .resizable()
-                .frame(width: 30,height: 30)
+            
+//            Image("TestCursor")
+//                .resizable()
+//                .frame(width: 30,height: 30)
+            
+            switch cursorFeaturePrintStore.currentCursorType {
+            case .Arrow:
+                Image("TestCursor-Arrow")
+                    .resizable()
+                    .frame(width: 30,height: 30)
+            case .IBeam:
+                Image("TestCursor-IBeam")
+                    .resizable()
+                    .frame(width: 30,height: 30)
+            case .Crosshair:
+                Image("TestCursor-ScreenshotSelectionCrosshair")
+                    .resizable()
+                    .frame(width: 30,height: 30)
+            default :
+                Image("TestCursor-NotAllowed")
+                    .resizable()
+                    .frame(width: 30,height: 30)
+            }
+            
         }
         .onAppear {
 //            if let image = NSImage(named: "TestCursor"){
@@ -66,6 +87,7 @@ struct FakeCursorView: View {
               if previousSize != currentSize {
 //                print("Cursor size changed: \(currentSize)")
                   let currentType = cursorFeaturePrintStore.comparisonCursorImages(sourceImage: NSCursor.currentSystem?.image)
+                  cursorFeaturePrintStore.currentCursorType = currentType
                   print(currentType)
                   
                 previousSize = currentSize

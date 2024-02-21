@@ -13,6 +13,9 @@ class CursorFeaturePrintStore : ObservableObject {
     
     static let shared = CursorFeaturePrintStore()
     
+    // 当前光标类型
+    @Published var currentCursorType: CursorType = .Arrow
+    
     // 光标类型列表
     @Published var listValues: [CursorTypeSample] = []
     
