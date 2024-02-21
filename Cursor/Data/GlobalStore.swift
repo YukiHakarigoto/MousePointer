@@ -18,7 +18,4 @@ class GlobalStore : ObservableObject {
     
     // 光标浮窗窗口
     @Published var fakeCursorWindow: NSWindow?
-    
-    // 光标类型列表
-    @Published var listValues: [ModelData] = []
 }

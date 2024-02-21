@@ -14,6 +14,7 @@ struct CursorApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     
     @StateObject private var storage = Storage()
+    @StateObject private var cursorFeaturePrintStore = CursorFeaturePrintStore()
     
     // 全局只创建一个
     let globalStore = GlobalStore.shared

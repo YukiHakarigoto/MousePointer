@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		660681392B85CB8300EA14E2 /* CursorFeaturePrintStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 660681382B85CB8300EA14E2 /* CursorFeaturePrintStore.swift */; };
 		665275D22B4309C00003F55A /* CursorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665275D12B4309C00003F55A /* CursorApp.swift */; };
 		665275D42B4309C00003F55A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665275D32B4309C00003F55A /* ContentView.swift */; };
 		665275D62B4309C20003F55A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 665275D52B4309C20003F55A /* Assets.xcassets */; };
@@ -37,6 +38,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		660681382B85CB8300EA14E2 /* CursorFeaturePrintStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorFeaturePrintStore.swift; sourceTree = "<group>"; };
 		665275CE2B4309C00003F55A /* Cursor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cursor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		665275D12B4309C00003F55A /* CursorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorApp.swift; sourceTree = "<group>"; };
 		665275D32B4309C00003F55A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -138,6 +140,7 @@
 				665F8FEF2B6BB04100CF1396 /* Storage.swift */,
 				665F8FF12B6BB70B00CF1396 /* Constants.swift */,
 				66E416AB2B734D5A0069F8BD /* GlobalStore.swift */,
+				660681382B85CB8300EA14E2 /* CursorFeaturePrintStore.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -311,6 +314,7 @@
 				667252772B80BB6100A45F9C /* CursorIdentification.swift in Sources */,
 				66E416AE2B734E2F0069F8BD /* SettingsPanel.swift in Sources */,
 				66E416AC2B734D5A0069F8BD /* GlobalStore.swift in Sources */,
+				660681392B85CB8300EA14E2 /* CursorFeaturePrintStore.swift in Sources */,
 				665F8FED2B6BAFEB00CF1396 /* AppDelegate.swift in Sources */,
 				667252722B7F4AA100A45F9C /* CGSConnection.swift in Sources */,
 				665F8FF02B6BB04100CF1396 /* Storage.swift in Sources */,

@@ -14,6 +14,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     
     let storage = Storage.shared
     let globalStore = GlobalStore.shared
+    let cursorFeaturePrintStore = CursorFeaturePrintStore.shared
     
     let fakeCursorController = FakeCursorController()
     
@@ -28,6 +29,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         AppDelegate.shared = self
         
         //        NSApp.setActivationPolicy(.prohibited)
+        
+        cursorFeaturePrintStore.initCursorTypeSampleData()
         
         CursorSetsCursorInBackground()
         

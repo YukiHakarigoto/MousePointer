@@ -38,8 +38,8 @@ struct FakeCursorView: View {
 //                print(observation)
 //            }
             
-            let observation = featureprintObservationForImage(image: NSImage(named: "TestCursor")!.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
-            print(observation)
+//            let observation = featureprintObservationForImage(image: NSImage(named: "TestCursor")!.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
+//            print(observation)
             
 //            let observation = featureprintObservationForImage(image: NSImageToCGImage(image: NSImage(named: "TestCursor")))
 //            print(observation)
