@@ -38,19 +38,33 @@ struct FakeCursorView: View {
                 Image("TestCursor-Arrow")
                     .resizable()
                     .frame(width: 30,height: 30)
+            case .Pinwheel:
+                Image("TestCursor-Pinwheel")
+                    .resizable()
+                    .frame(width: 30,height: 30)
             case .IBeam:
                 Image("TestCursor-IBeam")
+                    .resizable()
+                    .frame(width: 30,height: 30)
+            case .PointingHand:
+                Image("TestCursor-PointingHand")
                     .resizable()
                     .frame(width: 30,height: 30)
             case .Crosshair:
                 Image("TestCursor-ScreenshotSelectionCrosshair")
                     .resizable()
                     .frame(width: 30,height: 30)
+            case .WindowAndMenuScreenshotCamera:
+                EmptyView()
             default :
                 Image("TestCursor-NotAllowed")
                     .resizable()
                     .frame(width: 30,height: 30)
             }
+            
+            Rectangle()
+                .frame(width: 200, height: 200)
+                .opacity(0)
             
         }
         .onAppear {
@@ -70,8 +84,12 @@ struct FakeCursorView: View {
         .onReceive(timer) { _ in
             
 //             设置为系统光标位置
-            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y - 30))
+//            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x, y: NSEvent.mouseLocation.y - 30))
+            
+            // 测试视图影响系统光标状态的问题
+//            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x - 130, y: NSEvent.mouseLocation.y - 130))
 //            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x - 30/2, y: NSEvent.mouseLocation.y - 30/2))
+            globalStore.fakeCursorWindow?.setFrameOrigin(CGPoint(x: NSEvent.mouseLocation.x - 200/2, y: NSEvent.mouseLocation.y - 200/2))
             
             // 直接设置系统光标图片
             //            let image = NSImage(named: "TestCursor")
@@ -88,7 +106,7 @@ struct FakeCursorView: View {
 //                print("Cursor size changed: \(currentSize)")
                   let currentType = cursorFeaturePrintStore.comparisonCursorImages(sourceImage: NSCursor.currentSystem?.image)
                   cursorFeaturePrintStore.currentCursorType = currentType
-                  print(currentType)
+//                  print(currentType)
                   
                 previousSize = currentSize
               }

@@ -27,6 +27,7 @@ class CursorFeaturePrintStore : ObservableObject {
         CursorTypeSample(id: 4, type: .OpenHand, imageName: "CursorType-OpenHand"),
         CursorTypeSample(id: 5, type: .ClosedHand, imageName: "CursorType-ClosedHand"),
         CursorTypeSample(id: 6, type: .Crosshair, imageName: "CursorType-Crosshair"),
+        CursorTypeSample(id: 7, type: .Crosshair, imageName: "CursorType-WindowAndMenuScreenshotCamera"),
     ]
     
     func initCursorTypeSampleData() {

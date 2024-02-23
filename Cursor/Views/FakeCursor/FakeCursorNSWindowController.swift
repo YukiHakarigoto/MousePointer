@@ -13,7 +13,7 @@ class FakeCursorNSWindowController: NSWindowController {
     
     override init(window: NSWindow?) {
         super.init(window: window)
-        contentViewController = FireworkViewController()
+        contentViewController = FakeCursorNSHostingView()
     }
     
     @available(*, unavailable)
@@ -22,7 +22,7 @@ class FakeCursorNSWindowController: NSWindowController {
     convenience init(screen: NSScreen) {
         let window = NoneInteractNSWindow(
             contentRect: screen.frame,
-            styleMask: [.borderless, .fullSizeContentView],
+            styleMask: [.borderless, .fullSizeContentView, .nonactivatingPanel, .hudWindow],
             backing: .buffered,
             defer: false,
             screen: screen
@@ -31,7 +31,7 @@ class FakeCursorNSWindowController: NSWindowController {
     }
 }
 
-class FireworkViewController: NSViewController {
+class FakeCursorNSHostingView: NSViewController {
     override func loadView() {
         view = NSHostingView(rootView: FakeCursorView())
     }

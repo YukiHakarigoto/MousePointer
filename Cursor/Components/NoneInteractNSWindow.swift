@@ -25,7 +25,7 @@ class NoneInteractNSWindow: NSWindow {
         alphaValue = 1
         titleVisibility = .hidden
         titlebarAppearsTransparent = true
-        backgroundColor = NSColor.clear
+        backgroundColor = .clear
         ignoresMouseEvents = true
         isMovable = false
         collectionBehavior = [
@@ -36,6 +36,13 @@ class NoneInteractNSWindow: NSWindow {
         ]
         level = .screenSaver + 100
         hasShadow = false
+        
+        standardWindowButton(.closeButton)?.isHidden = true
+        standardWindowButton(.miniaturizeButton)?.isHidden = true
+        standardWindowButton(.zoomButton)?.isHidden = true
+        titlebarSeparatorStyle = .none
+        isReleasedWhenClosed = false
+        orderFront(self)
     }
     
     override var canBecomeKey: Bool {

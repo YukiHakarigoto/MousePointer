@@ -21,7 +21,6 @@
 		665F8FF42B6CC37A00CF1396 /* ShowAndHideCursor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665F8FF32B6CC37A00CF1396 /* ShowAndHideCursor.swift */; };
 		667252722B7F4AA100A45F9C /* CGSConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667252712B7F4AA100A45F9C /* CGSConnection.swift */; };
 		667252752B80A63700A45F9C /* FeaturePrintObservationForImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667252742B80A63700A45F9C /* FeaturePrintObservationForImage.swift */; };
-		667252772B80BB6100A45F9C /* CursorIdentification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667252762B80BB6100A45F9C /* CursorIdentification.swift */; };
 		6672527B2B8217F300A45F9C /* TestCur.cur in Resources */ = {isa = PBXBuildFile; fileRef = 6672527A2B8217F300A45F9C /* TestCur.cur */; };
 		6672527D2B82192800A45F9C /* BUSY_L.cur in Resources */ = {isa = PBXBuildFile; fileRef = 6672527C2B82192800A45F9C /* BUSY_L.cur */; };
 		66D7F2242B773F6A0066EF35 /* FakeCursorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F2232B773F6A0066EF35 /* FakeCursorView.swift */; };
@@ -53,7 +52,6 @@
 		665F8FFA2B6CF7B500CF1396 /* CGSConnection.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CGSConnection.h; sourceTree = "<group>"; };
 		667252712B7F4AA100A45F9C /* CGSConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGSConnection.swift; sourceTree = "<group>"; };
 		667252742B80A63700A45F9C /* FeaturePrintObservationForImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturePrintObservationForImage.swift; sourceTree = "<group>"; };
-		667252762B80BB6100A45F9C /* CursorIdentification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorIdentification.swift; sourceTree = "<group>"; };
 		6672527A2B8217F300A45F9C /* TestCur.cur */ = {isa = PBXFileReference; lastKnownFileType = file; path = TestCur.cur; sourceTree = "<group>"; };
 		6672527C2B82192800A45F9C /* BUSY_L.cur */ = {isa = PBXFileReference; lastKnownFileType = file; path = BUSY_L.cur; sourceTree = "<group>"; };
 		66D7F2232B773F6A0066EF35 /* FakeCursorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCursorView.swift; sourceTree = "<group>"; };
@@ -160,7 +158,6 @@
 			isa = PBXGroup;
 			children = (
 				667252742B80A63700A45F9C /* FeaturePrintObservationForImage.swift */,
-				667252762B80BB6100A45F9C /* CursorIdentification.swift */,
 			);
 			path = "Image Similarity";
 			sourceTree = "<group>";
@@ -311,7 +308,6 @@
 				66E416B02B734F810069F8BD /* SettingsSidebarView.swift in Sources */,
 				66D7F2262B774C480066EF35 /* NoneInteractNSWindow.swift in Sources */,
 				665F8FF22B6BB70B00CF1396 /* Constants.swift in Sources */,
-				667252772B80BB6100A45F9C /* CursorIdentification.swift in Sources */,
 				66E416AE2B734E2F0069F8BD /* SettingsPanel.swift in Sources */,
 				66E416AC2B734D5A0069F8BD /* GlobalStore.swift in Sources */,
 				660681392B85CB8300EA14E2 /* CursorFeaturePrintStore.swift in Sources */,
