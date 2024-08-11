@@ -1,12 +1,22 @@
 {
+  "originHash" : "405864def4b0bc27466528e44ca57e567fe5eec1983b490c1d3fdce71ea5f696",
   "pins" : [
     {
-      "identity" : "colorful",
+      "identity" : "colorfulx",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Lakr233/Colorful.git",
+      "location" : "https://github.com/Lakr233/ColorfulX.git",
       "state" : {
         "branch" : "main",
-        "revision" : "da58c0721998f258d3cdd76a16beb2ab54aae7b6"
+        "revision" : "3463d3b27d0c1b883fbf6c50b85ea002d7fbac5e"
+      }
+    },
+    {
+      "identity" : "colorvector",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Lakr233/ColorVector.git",
+      "state" : {
+        "revision" : "031ce6ce65c0b347fb192302aa8ec4a17cc1494f",
+        "version" : "1.0.3"
       }
     },
     {
@@ -46,14 +56,23 @@
       }
     },
     {
+      "identity" : "springinterpolation",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Lakr233/SpringInterpolation.git",
+      "state" : {
+        "revision" : "be8721cffc87ec514fa13ba5dab586a2730f51c9",
+        "version" : "1.1.2"
+      }
+    },
+    {
       "identity" : "yukipackage",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/YukiHakarigoto/YukiPackage",
       "state" : {
         "branch" : "main",
-        "revision" : "c914c4a18a7937d96d518890ad92bfe0792b101f"
+        "revision" : "13a92592d75b899574eade52bbe179276df77c50"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

@@ -27,7 +27,17 @@ struct SettingsView: View {
 //                        TestView()
                         EmptyView()
                     case .about:
-                        AboutView()
+                        AboutView(
+                            specialThanks: [
+                                ("@Lakr233","https://twitter.com/Lakr233/status/1701625216248791059")
+                            ],
+                            openSourceLibraries: [
+                                "https://github.com/Lakr233/ColorfulX",
+                                "https://github.com/simibac/ConfettiSwiftUI",
+                                "https://github.com/sindresorhus/LaunchAtLogin",
+                                "https://github.com/sindresorhus/KeyboardShortcuts",
+                                "https://github.com/orchetect/SettingsAccess",
+                            ])
                     case .general:
                         EmptyView()
                     case .cursor:

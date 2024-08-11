@@ -100,17 +100,20 @@
 		665275D02B4309C00003F55A /* Cursor */ = {
 			isa = PBXGroup;
 			children = (
-				665275DA2B4309C20003F55A /* Cursor.entitlements */,
 				6672527A2B8217F300A45F9C /* TestCur.cur */,
 				6672527C2B82192800A45F9C /* BUSY_L.cur */,
+				665275DA2B4309C20003F55A /* Cursor.entitlements */,
 				665275D52B4309C20003F55A /* Assets.xcassets */,
-				665275D72B4309C20003F55A /* Preview Content */,
-				66D7F2302B7B22D40066EF35 /* Test */,
-				665F8FE22B6BA0DC00CF1396 /* Entry */,
+				6679B2572C568E0B004A0E6E /* Features */,
 				665F8FEE2B6BB02B00CF1396 /* Data */,
-				66E416B32B73534A0069F8BD /* MenuBar */,
+				665F8FE22B6BA0DC00CF1396 /* Entry */,
 				66E416A92B73423C0069F8BD /* Views */,
 				66E416B62B7627940069F8BD /* Components */,
+				6679B2562C568DAD004A0E6E /* Utilities */,
+				66E416B32B73534A0069F8BD /* MenuBar */,
+				66D7F2302B7B22D40066EF35 /* Test */,
+				6679B2582C568E23004A0E6E /* Shop */,
+				665275D72B4309C20003F55A /* Preview Content */,
 			);
 			path = Cursor;
 			sourceTree = "<group>";
@@ -138,7 +141,6 @@
 				665F8FEF2B6BB04100CF1396 /* Storage.swift */,
 				665F8FF12B6BB70B00CF1396 /* Constants.swift */,
 				66E416AB2B734D5A0069F8BD /* GlobalStore.swift */,
-				660681382B85CB8300EA14E2 /* CursorFeaturePrintStore.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -162,12 +164,37 @@
 			path = "Image Similarity";
 			sourceTree = "<group>";
 		};
+		6679B2562C568DAD004A0E6E /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		6679B2572C568E0B004A0E6E /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				66D7F2272B774E760066EF35 /* FakeCursor */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		6679B2582C568E23004A0E6E /* Shop */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Shop;
+			sourceTree = "<group>";
+		};
 		66D7F2272B774E760066EF35 /* FakeCursor */ = {
 			isa = PBXGroup;
 			children = (
 				66D7F22E2B78EC350066EF35 /* FakeCursorController.swift */,
 				66D7F2232B773F6A0066EF35 /* FakeCursorView.swift */,
 				66D7F2282B774ED10066EF35 /* FakeCursorNSWindowController.swift */,
+				665F8FFC2B6DF70A00CF1396 /* ShowAndHideCursor */,
+				667252732B809EF900A45F9C /* Image Similarity */,
+				660681382B85CB8300EA14E2 /* CursorFeaturePrintStore.swift */,
 			);
 			path = FakeCursor;
 			sourceTree = "<group>";
@@ -184,7 +211,6 @@
 			isa = PBXGroup;
 			children = (
 				66E416AA2B73424E0069F8BD /* Settings */,
-				66D7F2272B774E760066EF35 /* FakeCursor */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -212,8 +238,6 @@
 			isa = PBXGroup;
 			children = (
 				66D7F2252B774C480066EF35 /* NoneInteractNSWindow.swift */,
-				665F8FFC2B6DF70A00CF1396 /* ShowAndHideCursor */,
-				667252732B809EF900A45F9C /* Image Similarity */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -473,7 +497,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.yukihakarigoto.Cursor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Components/ShowAndHideCursor/Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Features/FakeCursor/ShowAndHideCursor/Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -504,7 +528,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.yukihakarigoto.Cursor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Components/ShowAndHideCursor/Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Cursor/Features/FakeCursor/ShowAndHideCursor/Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
