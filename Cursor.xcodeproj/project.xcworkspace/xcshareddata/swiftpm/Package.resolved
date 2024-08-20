@@ -1,5 +1,5 @@
 {
-  "originHash" : "405864def4b0bc27466528e44ca57e567fe5eec1983b490c1d3fdce71ea5f696",
+  "originHash" : "7fc530b8ab1e4fb8640086926470f1639fd296e6678b08803f1097db8bef0c96",
   "pins" : [
     {
       "identity" : "colorfulx",
@@ -56,6 +56,15 @@
       }
     },
     {
+      "identity" : "settingsaccess",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/SettingsAccess",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f0b57b4c4c0de66b9f4d6c41d39f1d6ede0c9891"
+      }
+    },
+    {
       "identity" : "springinterpolation",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Lakr233/SpringInterpolation.git",
@@ -70,7 +79,7 @@
       "location" : "https://github.com/YukiHakarigoto/YukiPackage",
       "state" : {
         "branch" : "main",
-        "revision" : "13a92592d75b899574eade52bbe179276df77c50"
+        "revision" : "48843ef0fa48cbf05d541091b955d4910c67cfa0"
       }
     }
   ],

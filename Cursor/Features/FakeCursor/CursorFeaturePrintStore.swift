@@ -20,19 +20,22 @@ class CursorFeaturePrintStore : ObservableObject {
     @Published var listValues: [CursorTypeSample] = []
     
     @Published var cursorTypeSampleData: [CursorTypeSample] = [
-        CursorTypeSample(id: 0, type: .Arrow, imageName: "CursorType-Arrow"),
-        CursorTypeSample(id: 1, type: .Pinwheel, imageName: "CursorType-Pinwheel"),
-        CursorTypeSample(id: 2, type: .IBeam, imageName: "CursorType-IBeam"),
-        CursorTypeSample(id: 3, type: .PointingHand, imageName: "CursorType-PointingHand"),
-        CursorTypeSample(id: 4, type: .OpenHand, imageName: "CursorType-OpenHand"),
-        CursorTypeSample(id: 5, type: .ClosedHand, imageName: "CursorType-ClosedHand"),
-        CursorTypeSample(id: 6, type: .Crosshair, imageName: "CursorType-Crosshair"),
-        CursorTypeSample(id: 7, type: .Crosshair, imageName: "CursorType-WindowAndMenuScreenshotCamera"),
+        CursorTypeSample(id: 0, type: .Disappear, imageName: "TestCursor-Disappear"),
+        CursorTypeSample(id: 1, type: .Arrow, imageName: "CursorType-Arrow"),
+        CursorTypeSample(id: 2, type: .Pinwheel, imageName: "CursorType-Pinwheel"),
+        CursorTypeSample(id: 3, type: .IBeam, imageName: "CursorType-IBeam"),
+        CursorTypeSample(id: 4, type: .PointingHand, imageName: "CursorType-PointingHand"),
+        CursorTypeSample(id: 5, type: .OpenHand, imageName: "CursorType-OpenHand"),
+        CursorTypeSample(id: 6, type: .ClosedHand, imageName: "CursorType-ClosedHand"),
+        CursorTypeSample(id: 7, type: .Crosshair, imageName: "CursorType-Crosshair"),
+        CursorTypeSample(id: 8, type: .Crosshair, imageName: "CursorType-WindowAndMenuScreenshotCamera"),
     ]
     
     func initCursorTypeSampleData() {
         for i in cursorTypeSampleData.indices {
-            let observation = featureprintObservationForImage(image: NSImage(named: cursorTypeSampleData[i].imageName)!.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
+//            let observation = featureprintObservationForImage(image: NSImage(named: cursorTypeSampleData[i].imageName)!.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
+            
+            let observation = featureprintObservationForImage(image: (NSImage(named: cursorTypeSampleData[i].imageName)?.cgImage(forProposedRect: nil, context: nil, hints: nil))!)
             
             cursorTypeSampleData[i].featurePrintObservation = observation
 //            print(observation)
@@ -41,7 +44,9 @@ class CursorFeaturePrintStore : ObservableObject {
     }
 
     func comparisonCursorImages(sourceImage: NSImage?) -> CursorType {
-        guard let sourceImage = sourceImage else { return .Arrow }
+        guard let sourceImage = sourceImage else {
+            print("没")
+            return .Arrow }
         
         var sourceObservation : VNFeaturePrintObservation?
         sourceObservation = featureprintObservationForImage(image: sourceImage.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
@@ -82,6 +87,7 @@ struct CursorTypeSample : Identifiable{
 }
 
 enum CursorType : String {
+    case Disappear
     case Arrow
     case Pinwheel
     case IBeam

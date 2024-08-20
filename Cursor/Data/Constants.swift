@@ -8,5 +8,5 @@
 import Foundation
 import YukiPackage
 
-let appNameOrigin: String = "Strip Light"
+let appNameOrigin: String = "Cursor"
 let appNameLocalized: LocalizedStringResource = LocalizedStringResource(stringLiteral: AppInfo.shared.appName)

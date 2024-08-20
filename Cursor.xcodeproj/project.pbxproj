@@ -28,6 +28,7 @@
 		66D7F2292B774ED10066EF35 /* FakeCursorNSWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F2282B774ED10066EF35 /* FakeCursorNSWindowController.swift */; };
 		66D7F22D2B78D3540066EF35 /* SettingsCursorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F22C2B78D3540066EF35 /* SettingsCursorView.swift */; };
 		66D7F22F2B78EC350066EF35 /* FakeCursorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D7F22E2B78EC350066EF35 /* FakeCursorController.swift */; };
+		66DCEA842C74B980002D554F /* SettingsAccess in Frameworks */ = {isa = PBXBuildFile; productRef = 66DCEA832C74B980002D554F /* SettingsAccess */; };
 		66E416A82B733A060069F8BD /* Pow in Frameworks */ = {isa = PBXBuildFile; productRef = 66E416A72B733A060069F8BD /* Pow */; };
 		66E416AC2B734D5A0069F8BD /* GlobalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E416AB2B734D5A0069F8BD /* GlobalStore.swift */; };
 		66E416AE2B734E2F0069F8BD /* SettingsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E416AD2B734E2F0069F8BD /* SettingsPanel.swift */; };
@@ -75,6 +76,7 @@
 				66E416A82B733A060069F8BD /* Pow in Frameworks */,
 				665F8FE52B6BA30E00CF1396 /* YukiPackage in Frameworks */,
 				665F8FE82B6BA3CF00CF1396 /* KeyboardShortcuts in Frameworks */,
+				66DCEA842C74B980002D554F /* SettingsAccess in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +265,7 @@
 				665F8FE72B6BA3CF00CF1396 /* KeyboardShortcuts */,
 				665F8FEA2B6BA51A00CF1396 /* LaunchAtLogin */,
 				66E416A72B733A060069F8BD /* Pow */,
+				66DCEA832C74B980002D554F /* SettingsAccess */,
 			);
 			productName = Cursor;
 			productReference = 665275CE2B4309C00003F55A /* Cursor.app */;
@@ -298,6 +301,7 @@
 				665F8FE62B6BA3CF00CF1396 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
 				665F8FE92B6BA51A00CF1396 /* XCRemoteSwiftPackageReference "LaunchAtLogin" */,
 				66E416A62B733A060069F8BD /* XCRemoteSwiftPackageReference "Pow" */,
+				66DCEA822C74B980002D554F /* XCRemoteSwiftPackageReference "SettingsAccess" */,
 			);
 			productRefGroup = 665275CF2B4309C00003F55A /* Products */;
 			projectDirPath = "";
@@ -581,6 +585,14 @@
 				kind = branch;
 			};
 		};
+		66DCEA822C74B980002D554F /* XCRemoteSwiftPackageReference "SettingsAccess" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/orchetect/SettingsAccess";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		66E416A62B733A060069F8BD /* XCRemoteSwiftPackageReference "Pow" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/EmergeTools/Pow";
@@ -606,6 +618,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 665F8FE92B6BA51A00CF1396 /* XCRemoteSwiftPackageReference "LaunchAtLogin" */;
 			productName = LaunchAtLogin;
+		};
+		66DCEA832C74B980002D554F /* SettingsAccess */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 66DCEA822C74B980002D554F /* XCRemoteSwiftPackageReference "SettingsAccess" */;
+			productName = SettingsAccess;
 		};
 		66E416A72B733A060069F8BD /* Pow */ = {
 			isa = XCSwiftPackageProductDependency;

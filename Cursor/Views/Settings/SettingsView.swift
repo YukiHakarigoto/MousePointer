@@ -47,7 +47,8 @@ struct SettingsView: View {
                     }
                 } else {
 //                    SettingsLightView()
-                    EmptyView()
+//                    EmptyView()
+                    SettingsCursorView()
                 }
             }
             .frame(width: 500)

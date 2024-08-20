@@ -82,54 +82,54 @@ extension SettingsSidebarView {
     private var CursorNav : some View {
         if #available(macOS 14.0, *) {
             NavigationLink(value: SettingsPanel.cursor) {
-                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 7, leftIconColor: Color(hex: "#76D6FF"))
+                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 7, leftIconBackGroundColor: Color(hex: "#76D6FF"))
             }
         } else {
             NavigationLink(value: SettingsPanel.cursor) {
-                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 7, leftIconColor: Color(hex: "#76D6FF"))
+                SettingListLabelComponent(title: .localized("Cursor"), leftIconSymbol: "cursorarrow", leftIconSize: 7, leftIconBackGroundColor: Color(hex: "#76D6FF"))
             }
         }
     }
     
     private var ClickNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Click"), leftIconSymbol: "cursorarrow.click.2", leftIconSize: 13, leftIconColor: .yellow)
+            SettingListLabelComponent(title: .localized("Click"), leftIconSymbol: "cursorarrow.click.2", leftIconSize: 13, leftIconBackGroundColor: .yellow)
         }
     }
     
     private var MotionNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Motion"), leftIconSymbol: "cursorarrow.motionlines", leftIconSize: 12, leftIconColor: .orange)
+            SettingListLabelComponent(title: .localized("Motion"), leftIconSymbol: "cursorarrow.motionlines", leftIconSize: 12, leftIconBackGroundColor: .orange)
         }
     }
     
     private var PetNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Pet"), leftIconSymbol: "cat.fill", leftIconSize: 12, leftIconColor: .green)
+            SettingListLabelComponent(title: .localized("Pet"), leftIconSymbol: "cat.fill", leftIconSize: 12, leftIconBackGroundColor: .green)
         }
     }
     
     private var AutoNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Auto"), leftIconSymbol: "computermouse.fill", leftIconSize: 8, leftIconColor: .blue)
+            SettingListLabelComponent(title: .localized("Auto"), leftIconSymbol: "computermouse.fill", leftIconSize: 8, leftIconBackGroundColor: .blue)
         }
     }
     
     private var CreateNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Creating Cursor"), leftIconSymbol: "paintbrush.fill", leftIconSize: 12, leftIconColor: .pink)
+            SettingListLabelComponent(title: .localized("Creating Cursor"), leftIconSymbol: "paintbrush.fill", leftIconSize: 12, leftIconBackGroundColor: .pink)
         }
     }
     
     private var WorkshopNav: some View {
         NavigationLink(value: SettingsPanel.general) {
-            SettingListLabelComponent(title: .localized("Workshop"), leftIconSymbol: "sparkles.rectangle.stack.fill", leftIconSize: 14, leftIconColor: .purple)
+            SettingListLabelComponent(title: .localized("Workshop"), leftIconSymbol: "sparkles.rectangle.stack.fill", leftIconSize: 14, leftIconBackGroundColor: .purple)
         }
     }
     
     private var ExperimentNav: some View {
         NavigationLink(value: SettingsPanel.experiment) {
-            SettingListLabelComponent(title: .localized("Experiment"), leftIconSymbol: "atom", leftIconSize: 14, leftIconColor: .indigo)
+            SettingListLabelComponent(title: .localized("Experiment"), leftIconSymbol: "atom", leftIconSize: 14, leftIconBackGroundColor: .indigo)
         }
     }
     

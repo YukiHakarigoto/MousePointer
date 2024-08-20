@@ -34,11 +34,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         
         CursorSetsCursorInBackground()
         
-//        if storage.cursorSwitch {
-//            ShowAndHideCursor.shared.start()
-//        } else {
-//            ShowAndHideCursor.shared.stop()
-//        }
+        if storage.cursorSwitch {
+            ShowAndHideCursor.shared.start()
+        } else {
+            ShowAndHideCursor.shared.stop()
+        }
         
         fakeCursorController.createFakeCursor()
         

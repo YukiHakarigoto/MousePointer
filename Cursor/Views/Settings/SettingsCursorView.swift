@@ -44,21 +44,21 @@ extension SettingsCursorView {
     private var CursorSwitch : some View {
         
         Toggle(isOn: $storage.cursorSwitch) {
-            SettingListLabelComponent(macOSBig: true, title: .localized("Cursor"), subTitleV: .localized("Ever-looping strip lights surrounds your screen"), leftIconSymbol: "cursorarrow", leftIconSize: 9, leftIconColor: Color(hex: "#76D6FF"))
+            SettingListLabelComponent(macOSBig: true, title: .localized("Cursor"), subTitleV: .localized("Ever-looping strip lights surrounds your screen"), leftIconSymbol: "cursorarrow", leftIconSize: 9, leftIconBackGroundColor: Color(hex: "#76D6FF"))
         }
         .controlSize(.large)
-//        .task(id: storage.cursorSwitch, priority: .userInitiated, {
-//            let fakeCursorController = FakeCursorController()
-//            fakeCursorController.clearFakeCursor()
-//            fakeCursorController.createFakeCursor()
-//            
-//            ShowAndHideCursor.shared.stop()
-//            if storage.cursorSwitch {
-//                print("storage.cursorSwitch true")
-//                ShowAndHideCursor.shared.start()
-//            }
-//            
-//        })
+        //        .task(id: storage.cursorSwitch, priority: .userInitiated, {
+        //            let fakeCursorController = FakeCursorController()
+        //            fakeCursorController.clearFakeCursor()
+        //            fakeCursorController.createFakeCursor()
+        //
+        //            ShowAndHideCursor.shared.stop()
+        //            if storage.cursorSwitch {
+        //                print("storage.cursorSwitch true")
+        //                ShowAndHideCursor.shared.start()
+        //            }
+        //
+        //        })
         
         .onChange(of: storage.cursorSwitch, initial: false) { oldValue, newValue in
             let fakeCursorController = FakeCursorController()

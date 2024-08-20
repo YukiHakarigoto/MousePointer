@@ -7,9 +7,9 @@
 
 import SwiftUI
 import AppKit
+import SettingsAccess
 
 struct ContentView: View {
-    
     // 展示当前光标外观
     
     @State var cursorImage: NSImage?
@@ -19,14 +19,32 @@ struct ContentView: View {
     
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+//            Image(systemName: "globe")
+//                .imageScale(.large)
+//                .foregroundStyle(.tint)
+//            Text("Hello, world!")
+            Text("测试面板")
+                .font(.title)
             
+            SettingsLink {
+                Text("偏好设置")
+            } preAction: {
+                // code to run before Settings opens
+//                DispatchQueue.main.async {
+//                    globalStore.settingsPanel = SettingsPanel.light
+//                }
+            } postAction: {
+                // code to run after Settings opens
+//                macKeyWindowManager.activeKeyWindow()
+            }
+            .keyboardShortcut(",")
+            
+            // 当前光标
             Image(nsImage: cursorImage ?? NSImage(named: "TestCursor")!)
+            Text("实时系统光标外观")
             
-            Image(nsImage: testCursorImage ?? NSImage(named: "TestCursor")!)
+            // 测试光标文件展示
+//            Image(nsImage: testCursorImage ?? NSImage(named: "TestCursor")!)
         }
         .padding()
         .onReceive(timer) { _ in
@@ -42,6 +60,7 @@ struct ContentView: View {
             testCursorImage = NSImage(cgImage: cgImage, size: .zero)
           }
         }
+        .openSettingsAccess()
     }
 }
 

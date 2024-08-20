@@ -18,6 +18,9 @@ class ShowAndHideCursor {
     func start() {
         
         NSCursor.hide()
+        NSCursor.hide()
+        NSCursor.hide()
+        NSCursor.hide()
         
         print("hidding")
         
@@ -45,7 +48,7 @@ class ShowAndHideCursor {
         NSCursor.pop()
         NSCursor.current.set()
             
-        
+        // 重复执行隐藏系统光标
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             NSCursor.unhide()
             NSCursor.unhide()

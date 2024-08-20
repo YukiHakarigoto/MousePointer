@@ -28,6 +28,8 @@ class FakeCursorNSWindowController: NSWindowController {
             screen: screen
         )
         self.init(window: window)
+        
+        //  window.level = .screenSaver + 2
     }
 }
 
