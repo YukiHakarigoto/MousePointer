@@ -53,7 +53,7 @@ struct SettingsView: View {
             }
             .frame(width: 500)
             .scrollContentBackground(.hidden)
-            .background(.ultraThinMaterial)
+//            .background(.ultraThinMaterial)
         }
         .navigationSplitViewStyle(.balanced)
         .frame(width: 720, height: 520)
@@ -64,6 +64,7 @@ struct SettingsView: View {
             let window = NSApp.windows.first { $0.identifier?.rawValue == "com_apple_SwiftUI_Settings_window" }!
             window.toolbarStyle = .unified
             window.level = .floating
+            window.backgroundColor = .clear
             
             let sidebaritem = "com.apple.SwiftUI.navigationSplitView.toggleSidebar"
             let index = window.toolbar?.items.firstIndex { $0.itemIdentifier.rawValue == sidebaritem }

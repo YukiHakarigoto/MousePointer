@@ -26,6 +26,7 @@ class Storage: ObservableObject {
     // 通用设置
     
     // Cursor
+    // 开关
     @AppStorage(AppStorageName.cursor.cursor_switch.rawValue) var cursorSwitch: Bool = true
     
 }

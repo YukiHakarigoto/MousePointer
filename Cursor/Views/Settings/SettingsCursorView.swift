@@ -23,6 +23,7 @@ struct SettingsCursorView: View {
                     }
 #if os(macOS)
                     .formStyle(.grouped)
+                    .scrollContentBackground(.hidden)
 #endif
                 }
             }

@@ -1,5 +1,5 @@
 {
-  "originHash" : "7fc530b8ab1e4fb8640086926470f1639fd296e6678b08803f1097db8bef0c96",
+  "originHash" : "b473a6b10029c89417ad7d1562300b6ca3e09a842b58b490226f1ffc6a69e6d1",
   "pins" : [
     {
       "identity" : "colorfulx",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/Lakr233/ColorfulX.git",
       "state" : {
         "branch" : "main",
-        "revision" : "3463d3b27d0c1b883fbf6c50b85ea002d7fbac5e"
+        "revision" : "36b7d5c750fd512d9f2344423b05b8a0ed63e6fc"
       }
     },
     {
@@ -34,7 +34,7 @@
       "location" : "https://github.com/sindresorhus/KeyboardShortcuts",
       "state" : {
         "branch" : "main",
-        "revision" : "ac12762853126cf2e7ad63a6a58e1c9f58c6a0ee"
+        "revision" : "c3c361f409b8dbe1eab186078b41c330a6a82c9a"
       }
     },
     {
@@ -43,7 +43,16 @@
       "location" : "https://github.com/sindresorhus/LaunchAtLogin",
       "state" : {
         "branch" : "main",
-        "revision" : "d811817ce35d74872a1170c851cab243a2b8b559"
+        "revision" : "9a894d799269cb591037f9f9cb0961510d4dca81"
+      }
+    },
+    {
+      "identity" : "msdisplaylink",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Lakr233/MSDisplayLink.git",
+      "state" : {
+        "revision" : "c2fcd28cb99300d83acc30860ce252ef97c20b61",
+        "version" : "1.1.1"
       }
     },
     {
@@ -52,7 +61,7 @@
       "location" : "https://github.com/EmergeTools/Pow",
       "state" : {
         "branch" : "main",
-        "revision" : "392ad0d0b7e39df40eefe84ce4b9c73c971a1975"
+        "revision" : "a504eb6d144bcf49f4f33029a2795345cb39e6b4"
       }
     },
     {
@@ -61,7 +70,7 @@
       "location" : "https://github.com/orchetect/SettingsAccess",
       "state" : {
         "branch" : "main",
-        "revision" : "f0b57b4c4c0de66b9f4d6c41d39f1d6ede0c9891"
+        "revision" : "6bfe4ee0fb38b3910c43208b88691e44ce9d4a4b"
       }
     },
     {
@@ -69,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Lakr233/SpringInterpolation.git",
       "state" : {
-        "revision" : "be8721cffc87ec514fa13ba5dab586a2730f51c9",
-        "version" : "1.1.2"
+        "revision" : "f9d1ee3d2466bdb00fd0ade7f256ed20229c8413",
+        "version" : "1.3.0"
       }
     },
     {
