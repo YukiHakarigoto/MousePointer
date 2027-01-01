@@ -1,0 +1,62 @@
+[
+  {
+    "file": "青釉_42_app_starting.ani",
+    "state": "Working"
+  },
+  {
+    "file": "Help（提示）-v3.ani",
+    "state": "Help"
+  },
+  {
+    "file": "绘图板.8.十字.Crosshair.ani",
+    "state": "Precision"
+  },
+  {
+    "file": "Wait_雾蓝_循环.ani",
+    "state": "Busy"
+  },
+  {
+    "file": "晨雾_37_Pen.cur",
+    "state": "Handwriting"
+  },
+  {
+    "file": "湖面 · Arrow · 常规.cur",
+    "state": "Normal"
+  },
+  {
+    "file": "排版06-I_Beam-細線.cur",
+    "state": "Text"
+  },
+  {
+    "file": "横向拉伸+Size_WE+2.cur",
+    "state": "Horizontal"
+  },
+  {
+    "file": "日光 [SizeNS] 竖向.cur",
+    "state": "Vertical"
+  },
+  {
+    "file": "斜线甲_Size_NWSE_细.cur",
+    "state": "Diagonal1"
+  },
+  {
+    "file": "SizeNESW・斜线乙.cur",
+    "state": "Diagonal2"
+  },
+  {
+    "file": "手形.Link_select.浅色.cur",
+    "state": "Link"
+  },
+  {
+    "file": "几何-SizeAll-移位.cur",
+    "state": "Move"
+  },
+  {
+    "file": "Keycap_31_向上_UpArrow.cur",
+    "state": "Alternate"
+  },
+  {
+    "file": "警示灯_不可用_No_9.cur",
+    "state": "Unavailable"
+  }
+]

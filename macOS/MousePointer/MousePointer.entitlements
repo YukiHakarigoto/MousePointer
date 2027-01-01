@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Steam 客户端内的 steamclient.dylib 由 Valve 签名，需允许加载不同 Team ID 的库 -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+	<!-- 让 Steam 启动时通过 DYLD_INSERT_LIBRARIES 注入的 Steam 运行时能正常生效 -->
+	<key>com.apple.security.cs.allow-dyld-environment-variables</key>
+	<true/>
+</dict>
+</plist>

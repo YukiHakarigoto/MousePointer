@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>MousePointer.Windows</RootNamespace>
+    <AssemblyName>MousePointer</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationVersion>1.0.0.0</ApplicationVersion>
+    <AssemblyVersion>$(ApplicationVersion)</AssemblyVersion>
+    <Configurations>Debug;Release;Release-Steam</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug' and '$(EnableSteam)'=='true'">
+    <DefineConstants>$(DefineConstants);STEAM_BUILD</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release-Steam'">
+    <DefineConstants>$(DefineConstants);STEAM_BUILD;STEAM_RESTART</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\AppIcon.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\AuthorAvatar.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Brand*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Social*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\en.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\en-extra.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\steam_api64.dll" Link="steam_api64.dll" CopyToOutputDirectory="PreserveNewest"
+             Condition="('$(Configuration)'=='Debug' and '$(EnableSteam)'=='true') or '$(Configuration)'=='Release-Steam'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Steamworks.NET">
+      <HintPath>..\..\libs\Steamworks.NET\Steamworks.NET.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <ProjectReference Include="..\MousePointer.Core\MousePointer.Core.csproj" />
+  </ItemGroup>
+</Project>

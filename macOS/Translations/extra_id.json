@@ -1,0 +1,22 @@
+{
+  "发现新版本 v%@": "Versi baru v%@ tersedia",
+  "当前 v%@ · 新版本 v%@": "Saat ini v%@ · Baru v%@",
+  "当前版本 v%@": "Versi saat ini v%@",
+  "新版本 v%@": "Versi baru v%@",
+  "已是最新版本 v%@": "Anda sudah memakai versi terbaru (v%@)",
+  "正在下载更新 %d%%": "Mengunduh pembaruan %d%%",
+  "已安装 v%@，正在重启…": "v%@ terpasang, memulai ulang…",
+  "模拟完成：已安装 v%@（不会重启）": "Simulasi selesai: v%@ terpasang (tidak memulai ulang)",
+  "更新失败：%@": "Pembaruan gagal: %@",
+  "发现新版本": "Versi baru tersedia",
+  "语言": "Bahasa",
+  "界面语言": "Bahasa antarmuka",
+  "立即重启": "Mulai ulang sekarang",
+  "需要重启 App": "Aplikasi perlu dimulai ulang",
+  "界面语言已保存，重启 App 后生效。": "Bahasa antarmuka tersimpan. Berlaku setelah aplikasi dimulai ulang.",
+  "语言列表使用各自母语显示；选择后重启生效": "Daftar bahasa ditampilkan dalam bahasanya masing-masing; mulai ulang setelah memilih",
+  "更改界面语言后需要重启 App 才会应用到全部界面。": "Setelah mengubah bahasa antarmuka, aplikasi perlu dimulai ulang agar berlaku di semua antarmuka.",
+  "关于 MousePointer": "Tentang MousePointer",
+  "如果确认已经发布过作品，请切到「我的作品」查看。": "If you have already published an item, switch to \"My Items\".",
+  "下次启动 App 时打开这个页面。": "Page to open on the next app launch."
+}

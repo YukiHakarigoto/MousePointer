@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 版本号由构建设置填充 -->
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<!-- 同一个 App 只允许一个实例；避免 Steam 直接拉起可执行文件时出现双窗口 -->
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<!-- 本 App 是工具而不是游戏，明确关闭 macOS Game Mode 与游戏中心整合 -->
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSSupportsGameMode</key>
+	<false/>
+	<key>GCSupportsGameMode</key>
+	<false/>
+	<!-- Finder / Dock / 菜单栏显示名；中文由 InfoPlist.strings 覆盖 -->
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>$(INFOPLIST_KEY_NSHumanReadableCopyright)</string>
+
+	<!-- 非 Steam 版检查更新使用的 GitHub 仓库（owner/repo） -->
+	<key>GitHubRepository</key>
+	<string>YukiHakarigoto/MousePointer</string>
+
+	<!--
+	  声明 .poi 为本 App 的鼠标指针项目文件类型，
+	  这样在访达里双击 .poi 就能交给 MousePointer 导入。
+	-->
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.yukihakarigoto.mousepointer.poi</string>
+			<key>UTTypeDescription</key>
+			<string>MousePointer 鼠标指针项目</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>poi</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>MousePointer 鼠标指针项目</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.yukihakarigoto.mousepointer.poi</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>poi</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

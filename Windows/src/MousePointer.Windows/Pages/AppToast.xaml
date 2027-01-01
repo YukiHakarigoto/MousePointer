@@ -1,0 +1,22 @@
+<UserControl
+    x:Class="MousePointer.Windows.Pages.AppToast"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsHitTestVisible="False" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+    <Border x:Name="Surface" Padding="16,12" Margin="12,0,12,14" CornerRadius="12"
+            MaxWidth="420" Visibility="Collapsed" BorderThickness="1"
+            Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            AutomationProperties.LiveSetting="Polite">
+        <Border.Shadow><ThemeShadow /></Border.Shadow>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <FontIcon x:Name="Symbol" FontSize="20"/>
+            <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock x:Name="Heading" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Detail" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

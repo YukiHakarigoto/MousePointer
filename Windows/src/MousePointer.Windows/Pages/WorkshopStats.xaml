@@ -1,0 +1,35 @@
+<UserControl
+    x:Class="MousePointer.Windows.Pages.WorkshopStats"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="AvatarLink" TargetType="Button" BasedOn="{StaticResource SubtleButtonStyle}">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="2"/>
+        </Style>
+    </UserControl.Resources>
+    <Border Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="12" Padding="6,8">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <TextBlock x:Name="VoteCaption" Style="{StaticResource Caption}" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="DetailVotesText" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="订阅" Style="{StaticResource Caption}" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="DetailSubsText" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+            </StackPanel>
+            <Button Grid.Column="2" x:Name="AuthorButton" Click="Author_Click" Style="{StaticResource AvatarLink}" ToolTipService.ToolTip="查看作者的全部作品">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="作者" Style="{StaticResource Caption}" HorizontalAlignment="Center"/>
+                    <PersonPicture x:Name="DetailAvatar" Width="26" Height="26"/>
+                    <TextBlock x:Name="DetailAuthorText" TextTrimming="CharacterEllipsis" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,22 @@
+{
+  "发现新版本 v%@": "Nuova versione v%@ disponibile",
+  "当前 v%@ · 新版本 v%@": "Attuale v%@ · Nuova v%@",
+  "当前版本 v%@": "Versione attuale v%@",
+  "新版本 v%@": "Nuova versione v%@",
+  "已是最新版本 v%@": "Hai già l’ultima versione (v%@)",
+  "正在下载更新 %d%%": "Download dell’aggiornamento %d%%",
+  "已安装 v%@，正在重启…": "v%@ installata, riavvio…",
+  "模拟完成：已安装 v%@（不会重启）": "Simulazione completata: v%@ installata (nessun riavvio)",
+  "更新失败：%@": "Aggiornamento non riuscito: %@",
+  "发现新版本": "Nuova versione disponibile",
+  "语言": "Lingua",
+  "界面语言": "Lingua dell’interfaccia",
+  "立即重启": "Riavvia ora",
+  "需要重启 App": "Riavvio dell’app necessario",
+  "界面语言已保存，重启 App 后生效。": "Lingua dell’interfaccia salvata. Avrà effetto dopo il riavvio dell’app.",
+  "语言列表使用各自母语显示；选择后重启生效": "Le lingue sono mostrate ciascuna nella propria lingua; dopo la scelta, riavvia",
+  "更改界面语言后需要重启 App 才会应用到全部界面。": "Dopo aver cambiato la lingua dell’interfaccia, devi riavviare l’app per applicarla ovunque.",
+  "关于 MousePointer": "Informazioni su MousePointer",
+  "如果确认已经发布过作品，请切到「我的作品」查看。": "If you have already published an item, switch to \"My Items\".",
+  "下次启动 App 时打开这个页面。": "Page to open on the next app launch."
+}

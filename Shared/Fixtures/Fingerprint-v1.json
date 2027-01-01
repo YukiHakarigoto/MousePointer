@@ -1,0 +1,79 @@
+{
+  "project": {
+    "schemaVersion": 2,
+    "name": "Fingerprint Fixture",
+    "version": "1.0",
+    "posterBackground": {
+      "automatic": false,
+      "hue": 0.25,
+      "saturation": 0.4,
+      "lightness": 0.6
+    },
+    "workshop": {
+      "customPosterFile": "custom-cover.bin"
+    }
+  },
+  "normal": {
+    "schemaVersion": 2,
+    "state": "Normal",
+    "spriteSheets": [
+      {
+        "file": "Normal.png",
+        "layout": "vertical",
+        "rows": 2,
+        "columns": 1
+      }
+    ],
+    "canvas": {
+      "width": 8,
+      "height": 16
+    },
+    "frameWidth": 8,
+    "frameHeight": 8,
+    "frameCount": 2,
+    "frameDelaysMs": [
+      100,
+      125.5
+    ],
+    "hotspot": {
+      "x": 2,
+      "y": 3
+    },
+    "source": {
+      "file": "Normal.cur",
+      "format": "cur"
+    }
+  },
+  "text": {
+    "schemaVersion": 2,
+    "state": "Text",
+    "spriteSheets": [
+      {
+        "file": "Text.png",
+        "layout": "horizontal",
+        "rows": 1,
+        "columns": 2
+      }
+    ],
+    "canvas": {
+      "width": 16,
+      "height": 8
+    },
+    "frameWidth": 8,
+    "frameHeight": 8,
+    "frameCount": 2,
+    "frameDelaysMs": [
+      80,
+      80
+    ],
+    "hotspot": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "customCoverBase64": "CQgHBg==",
+  "normalBase64": "AAECA/r7",
+  "textBase64": "/wCA",
+  "contentFingerprint": "3480f32fcf999cd5ea3c8f7c88e09b894691866c6ba30d0fc664c54e18152f2d",
+  "derivationFingerprint": "294e83e7b5e4fc4c9d44886170dcd87a1fd6b33ae0bcf0565c9305f6b3a0d67f"
+}
