@@ -48,6 +48,6 @@
 
 从<a href="开发指南/README.md" target="_blank" rel="noopener noreferrer">开发指南</a>开始，查看 <a href="macOS/README.md" target="_blank" rel="noopener noreferrer">macOS</a> 和 <a href="Windows/README.md" target="_blank" rel="noopener noreferrer">Windows</a> 的构建步骤。两端共用 <a href="Shared/README.md" target="_blank" rel="noopener noreferrer">Shared</a> 中的格式规范和测试样例。macOS 应用和恢复鼠标指针依赖<a href="macOS/docs/CGS-API-独立研究记录.md" target="_blank" rel="noopener noreferrer">未公开的系统接口</a>，系统升级可能影响兼容性。
 
-本项目采用 <a href="LICENSE" target="_blank" rel="noopener noreferrer">MousePointer 非商业源码许可协议 1.0</a>。欢迎分享官方链接，或按许可免费转发官方原包。允许个人学习、修改和编译自用。未经书面授权，禁止商业使用、分发自行编译或修改的版本、另行发行或上架。你独立创作的鼠标指针仍归你所有。
+本项目采用 <a href="LICENSE" target="_blank" rel="noopener noreferrer">MousePointer 非商业源码许可协议 1.0</a>。欢迎分享官方链接，或按许可免费转发官方原包。允许个人学习、修改和编译自用。未经书面授权，禁止商业使用、分发自行编译或修改的版本、另行发行或上架。你使用本软件独立创作的鼠标指针作品仍归你所有。
 
 提交 PR 前请阅读<a href="CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a>，其中包含对维护者的商业使用与再许可授权。另见<a href="THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">第三方声明</a>。
