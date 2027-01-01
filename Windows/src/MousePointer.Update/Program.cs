@@ -2,6 +2,7 @@ using System.Diagnostics;
 using MousePointer.Core.Services;
 
 // Runs outside both application folders. Only accept a live MousePointer parent.
+if (!OperatingSystem.IsWindows()) return 2;
 if (args.Length != 2 || !int.TryParse(args[0], out var pid) || !Guid.TryParseExact(args[1], "N", out var id)) return 2;
 using var parent = Process.GetProcessById(pid);
 if (parent.MainModule?.FileName is not { } executable ||
@@ -27,15 +28,23 @@ try
             if (started.WaitOne(100)) return true;
             if (child.HasExited) return false;
         }
-        // Do not kill a running app just because startup was slow.
-        return !child.HasExited;
+        // A live PID is not a successful launch. Stop only this unconfirmed child before rollback.
+        if (started.WaitOne(0)) return true;
+        if (!child.HasExited)
+        {
+            try { child.Kill(); }
+            catch (InvalidOperationException) when (child.HasExited) { }
+            child.WaitForExit();
+        }
+        return false;
     });
     // Keep the previous directory intact, including any local edits.
     return 0;
 }
 catch (Exception ex)
 {
-    File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "failure.txt"), ex.GetType().Name);
+    try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "failure.txt"), ex.GetType().Name); }
+    catch (Exception logError) when (logError is IOException or UnauthorizedAccessException) { }
     if (File.Exists(executable) && !Directory.Exists(backup))
     {
         var restore = LaunchInfo();

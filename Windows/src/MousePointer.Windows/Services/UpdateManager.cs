@@ -57,7 +57,12 @@ internal sealed class UpdateManager
         var id = Environment.GetEnvironmentVariable("MOUSEPOINTER_UPDATE_START");
         if (Guid.TryParseExact(id, "N", out _) && EventWaitHandle.TryOpenExisting("MousePointer-Started-" + id, out var ready))
         {
-            using (ready) ready.Set();
+            // Acknowledge only once the first UI dispatch has run, not merely on process creation.
+            using (ready)
+            {
+                await Task.Yield();
+                ready.Set();
+            }
             Environment.SetEnvironmentVariable("MOUSEPOINTER_UPDATE_START", null);
         }
         if (Environment.GetEnvironmentVariable("MOUSEPOINTER_UPDATE_FAILED") == "1")

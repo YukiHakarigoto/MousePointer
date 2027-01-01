@@ -9,6 +9,7 @@
 //
 
 import Foundation
+import Darwin
 import AppKit
 import Combine
 import Security
@@ -292,15 +293,15 @@ nonisolated enum UpdateInstaller {
         return destination
     }
 
-    /// 解压并替换当前 App；返回新的 App 路径。失败时尽量恢复旧 App。
+    /// 校验后原子交换两个 App。交换失败时原应用保持原位。
     static func install(zipURL: URL,
                         currentAppURL: URL,
                         expectedBundleID: String?,
                         currentVersion: String) throws -> URL {
         let fileManager = FileManager.default
-        let workDirectory = fileManager.temporaryDirectory
-            .appendingPathComponent("MousePointerUpdate-\(UUID().uuidString)", isDirectory: true)
-        try fileManager.createDirectory(at: workDirectory, withIntermediateDirectories: true)
+        // Unpack on the destination volume. A partial extraction never touches the installed app.
+        let workDirectory = try fileManager.url(for: .itemReplacementDirectory, in: .userDomainMask,
+                                                appropriateFor: currentAppURL, create: true)
         defer { try? fileManager.removeItem(at: workDirectory) }
 
         let extractDirectory = workDirectory.appendingPathComponent("extract", isDirectory: true)
@@ -324,25 +325,17 @@ nonisolated enum UpdateInstaller {
             throw UpdateError.bundleIdentifierMismatch
         }
 
-        // 先把旧 App 放进废纸篓（运行中的 App 可以继续执行）
-        var trashedURL: NSURL?
-        do {
-            try fileManager.trashItem(at: currentAppURL, resultingItemURL: &trashedURL)
-        } catch {
-            throw UpdateError.cannotWriteApplicationFolder(currentAppURL.deletingLastPathComponent().path)
-        }
-
-        do {
-            try run("/usr/bin/ditto", [newApp.path, currentAppURL.path])
-        } catch {
-            // 拷贝失败 → 把旧 App 从废纸篓搬回来
-            if let trashed = trashedURL {
-                try? fileManager.moveItem(at: trashed as URL, to: currentAppURL)
-            }
-            throw error
-        }
-
+        try exchangeApplications(current: currentAppURL, staged: newApp)
+        // The old bundle is now in the temporary directory. Only discard it after the swap.
+        try? fileManager.trashItem(at: newApp, resultingItemURL: nil)
         return currentAppURL
+    }
+
+    static func exchangeApplications(current: URL, staged: URL) throws {
+        // No copy-in-place fallback on file systems without atomic exchange support.
+        guard renamex_np(current.path, staged.path, UInt32(RENAME_SWAP)) == 0 else {
+            throw UpdateError.cannotWriteApplicationFolder(current.deletingLastPathComponent().path)
+        }
     }
 
     private static func findApplication(in directory: URL) -> URL? {

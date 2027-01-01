@@ -94,8 +94,10 @@ struct UpdateServiceTests {
     }
 
     @Test("未签名的文件不能用作更新包")
-    func rejectsInvalidSignature() {
-        let file = URL(fileURLWithPath: #filePath)
+    func rejectsInvalidSignature() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try Data("unsigned".utf8).write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
         #expect(!UpdateInstaller.matchesInstalledSignature(current: Bundle.main.bundleURL, candidate: file))
     }
 
@@ -132,5 +134,45 @@ private final class MockReleaseProtocol: URLProtocol, @unchecked Sendable {
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))
         client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
+@Suite("更新安装事务")
+struct UpdateExchangeTests {
+    @Test("交换成功后新旧内容完整，失败时旧版仍在原位")
+    func atomicExchange() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: root) }
+        let app = root.appendingPathComponent("鼠标指针.app")
+        let staged = root.appendingPathComponent("Staged.app")
+        try fm.createDirectory(at: app, withIntermediateDirectories: true)
+        try Data([1]).write(to: app.appendingPathComponent("old"))
+        #expect(throws: UpdateError.self) {
+            try UpdateInstaller.exchangeApplications(current: app, staged: staged)
+        }
+        #expect(try Data(contentsOf: app.appendingPathComponent("old")) == Data([1]))
+        try fm.createDirectory(at: staged, withIntermediateDirectories: false)
+        try Data([2]).write(to: staged.appendingPathComponent("new"))
+        try UpdateInstaller.exchangeApplications(current: app, staged: staged)
+        #expect(try Data(contentsOf: app.appendingPathComponent("new")) == Data([2]))
+        #expect(try Data(contentsOf: staged.appendingPathComponent("old")) == Data([1]))
+        #expect(!fm.fileExists(atPath: app.appendingPathComponent("old").path))
+    }
+
+    @Test("更新压缩包损坏时保留正在使用的版本")
+    func corruptArchive() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let app = root.appendingPathComponent("Original.app")
+        try FileManager.default.createDirectory(at: app, withIntermediateDirectories: true)
+        let zip = root.appendingPathComponent("broken.zip")
+        try Data([0]).write(to: zip)
+        let original = app.appendingPathComponent("original")
+        try Data([42]).write(to: original)
+        #expect(throws: (any Error).self) {
+            _ = try UpdateInstaller.install(zipURL: zip, currentAppURL: app, expectedBundleID: nil, currentVersion: "1.0")
+        }
+        #expect(try Data(contentsOf: original) == Data([42]))
     }
 }

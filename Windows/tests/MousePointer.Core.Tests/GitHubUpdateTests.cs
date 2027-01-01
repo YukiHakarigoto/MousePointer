@@ -31,7 +31,19 @@ public sealed class GitHubUpdateTests
             """);
         Assert.NotNull(update);
         Assert.True(update.IsNewer);
+        Assert.Null(update.Signature);
         Assert.Equal("https://github.com/YukiHakarigoto/MousePointer/releases/download/v1.10.0/MousePointer-1.10.0-Windows-x64.zip", update.Download?.AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task RequiresMatchingSignatureAsset()
+    {
+        var update = await Check("""
+            {"tag_name":"v1.10.1","assets":[{"name":"MousePointer-1.10.1-Windows-x64.zip"},
+            {"name":"MousePointer-1.10.1-Windows-x64.zip.sig"}]}
+            """);
+        Assert.NotNull(update?.Download);
+        Assert.Equal(update.Download.AbsoluteUri + ".sig", update.Signature?.AbsoluteUri);
     }
 
     [Theory]

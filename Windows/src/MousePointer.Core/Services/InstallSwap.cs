@@ -8,8 +8,16 @@ public static class InstallSwap
         var manifest = Path.Combine(directory, "MousePointer.files");
         if (!File.Exists(manifest) || !File.Exists(Path.Combine(directory, "MousePointer.exe")) ||
             File.GetAttributes(directory).HasFlag(FileAttributes.ReparsePoint)) return false;
-        var files = new HashSet<string>(File.ReadLines(manifest).Select(s => s.Replace('/', '\\')),
-            StringComparer.OrdinalIgnoreCase) { "MousePointer.files" };
+        if (File.GetAttributes(manifest).HasFlag(FileAttributes.ReparsePoint)) return false;
+        var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "MousePointer.files" };
+        foreach (var line in File.ReadLines(manifest))
+        {
+            var parts = line.Split('/', '\\');
+            if (parts.Any(part => string.IsNullOrWhiteSpace(part) || part is "." or ".." ||
+                    part.Contains(':') || part.EndsWith('.') || part.EndsWith(' ')) ||
+                !files.Add(Path.Combine(parts))) return false;
+        }
+        if (!files.Contains("MousePointer.exe")) return false;
         var dirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var file in files)
             for (var parent = Path.GetDirectoryName(file); !string.IsNullOrEmpty(parent); parent = Path.GetDirectoryName(parent))
@@ -28,10 +36,10 @@ public static class InstallSwap
                     if (!dirs.Contains(relative)) return false;
                     pending.Push(path);
                 }
-                else if (!files.Contains(relative)) return false;
+                else if (!files.Remove(relative)) return false;
             }
         }
-        return true;
+        return files.Count == 0;
     }
 
     public static void Replace(string current, string stage, string backup, Func<bool> start)

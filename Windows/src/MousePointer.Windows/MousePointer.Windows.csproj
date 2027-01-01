@@ -16,7 +16,7 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationVersion>1.0.0.0</ApplicationVersion>
+    <ApplicationVersion>1.0.1.0</ApplicationVersion>
     <AssemblyVersion>$(ApplicationVersion)</AssemblyVersion>
     <Configurations>Debug;Release;Release-Steam</Configurations>
   </PropertyGroup>
